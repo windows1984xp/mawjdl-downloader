@@ -12,6 +12,7 @@
     <string name="action_share">مشاركة</string>
     <string name="active_download_title">تنزيل نشط</string>
     <string name="cd_dismiss_download_strip">إغلاق شريط التنزيل النشط</string>
+    <string name="intro_tagline">التقط الموجة، واحفظ الفيديو.</string>
     <string name="app_name">موج</string>
     <string name="app_update_downloading">جارٍ تنزيل الإصدار %1$s</string>
     <string name="app_update_notification_channel">تحديثات التطبيق</string>

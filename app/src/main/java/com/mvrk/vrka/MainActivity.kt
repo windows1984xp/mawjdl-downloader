@@ -5,6 +5,9 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import kotlinx.coroutines.flow.MutableStateFlow
 
 internal object MainActivityIntentPolicy {
@@ -59,11 +62,20 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         handleIntent(intent)
         enableEdgeToEdge()
+        val showIntroAtStart = savedInstanceState == null && intent?.action == Intent.ACTION_MAIN
         setContent {
-            VrkaRoot(
-                manager = vrkaApplication.downloads,
-                openQueueRequests = openQueueRequests,
-            )
+            var showIntro by androidx.compose.runtime.remember {
+                androidx.compose.runtime.mutableStateOf(showIntroAtStart)
+            }
+            androidx.compose.foundation.layout.Box(modifier = androidx.compose.ui.Modifier.fillMaxSize()) {
+                VrkaRoot(
+                    manager = vrkaApplication.downloads,
+                    openQueueRequests = openQueueRequests,
+                )
+                if (showIntro) {
+                    IntroScreen(onFinished = { showIntro = false })
+                }
+            }
         }
     }
 

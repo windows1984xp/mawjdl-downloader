@@ -12,6 +12,7 @@
     <string name="action_share">Share</string>
     <string name="active_download_title">Active download</string>
     <string name="cd_dismiss_download_strip">Dismiss active download bar</string>
+    <string name="intro_tagline">Ride the stream. Save the wave.</string>
     <string name="app_name">MawjDl</string>
     <string name="app_update_downloading">Downloading version %1$s</string>
     <string name="app_update_notification_channel">App updates</string>
