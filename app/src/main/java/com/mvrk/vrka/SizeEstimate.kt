@@ -91,6 +91,7 @@ data class FormatPlan(
 @Immutable
 data class MetadataSnapshot(
     val title: String = "",
+    val thumbnailUrl: String = "",
     val durationSeconds: Double? = null,
     val videoOptions: List<FormatSizeOption> = emptyList(),
     /** Local re-selection of the "Best available" option, independent of the current chip. */
@@ -235,12 +236,14 @@ object SizeEstimateCalculator {
         val root = parseRoot(jsonText) ?: return null
         val title = root.optString("title").trim().take(MAX_TITLE_LENGTH)
             .ifBlank { root.optString("fulltitle").trim().take(MAX_TITLE_LENGTH) }
+        val thumbnail = root.optString("thumbnail").trim().takeIf { it.startsWith("https://") }.orEmpty()
         val subtitles = subtitleLanguages(root, "subtitles")
         val automaticCaptions = subtitleLanguages(root, "automatic_captions")
         val entries = root.optJSONArray("entries")
         if (root.optString("_type") == "playlist" || entries != null) {
             return MetadataSnapshot(
                 title = title,
+                thumbnailUrl = thumbnail,
                 subtitleLanguages = subtitles,
                 automaticCaptionLanguages = automaticCaptions,
                 isPlaylist = true,
@@ -251,6 +254,7 @@ object SizeEstimateCalculator {
         val options = videoSizeOptions(root, request, duration)
         return MetadataSnapshot(
             title = title,
+            thumbnailUrl = thumbnail,
             durationSeconds = duration,
             videoOptions = options,
             bestOption = bestVideoOption(root, request, duration) ?: options.firstOrNull(),

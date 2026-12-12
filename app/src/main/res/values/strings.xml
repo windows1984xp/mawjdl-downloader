@@ -13,6 +13,9 @@
     <string name="active_download_title">Active download</string>
     <string name="cd_dismiss_download_strip">Dismiss active download bar</string>
     <string name="intro_tagline">Ride the stream. Save the wave.</string>
+    <string name="home_link_hint">Paste a YouTube or Facebook link</string>
+    <string name="home_paste">Paste</string>
+    <string name="home_invalid_link">That does not look like a link</string>
     <string name="app_name">MawjDl</string>
     <string name="app_update_downloading">Downloading version %1$s</string>
     <string name="app_update_notification_channel">App updates</string>

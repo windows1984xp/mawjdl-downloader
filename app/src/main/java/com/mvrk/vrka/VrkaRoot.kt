@@ -401,7 +401,7 @@ fun VrkaRoot(
                     ) { page ->
                         when (destinations[page]) {
                             VrkaDestination.DOWNLOAD -> {
-                                HomeScreen(
+                                SimpleHomeScreen(
                                     settings = settings,
                                     repository = manager.settingsRepository,
                                     runtime = runtime,

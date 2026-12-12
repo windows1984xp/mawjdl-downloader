@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -84,6 +85,8 @@ internal fun ShareConfigSheet(
     onEstimateSize: suspend (DownloadRequest, Boolean) -> SizeEstimate,
     onEnqueue: (DownloadRequest, SizeEstimate?) -> Unit,
     onDismiss: () -> Unit,
+    embedded: Boolean = false,
+    header: (@Composable () -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -220,59 +223,24 @@ internal fun ShareConfigSheet(
         onDismiss()
     }
 
-    BackHandler { onDismiss() }
-
-    val entryState = remember { MutableTransitionState(false).apply { targetState = true } }
-    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-        val cardWidth = shareCardWidth(maxWidth)
-        val cardMaxHeight = shareCardMaxHeight(maxHeight)
-        AnimatedVisibility(
-            visibleState = entryState,
-            enter = fadeIn(tween(160)) + slideInVertically(tween(220)) { height -> height / 12 },
-            modifier = Modifier.fillMaxSize(),
-        ) {
-            Box(modifier = Modifier.fillMaxSize()) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .background(Color.Black.copy(alpha = SHARE_CARD_SCRIM_ALPHA))
-                        .clickable(
-                            interactionSource = remember { MutableInteractionSource() },
-                            indication = null,
-                            onClick = onDismiss,
-                        ),
-                )
-                Box(
-                    modifier = Modifier
-                        .align(Alignment.BottomCenter)
-                        .windowInsetsPadding(WindowInsets.navigationBars)
-                        .padding(bottom = 12.dp),
-                ) {
-                    Surface(
-                        shape = RoundedCornerShape(28.dp),
-                        color = VrkaTokens.SurfaceElevated,
-                        contentColor = VrkaTokens.TextPrimary,
-                        shadowElevation = 24.dp,
-                        modifier = Modifier
-                            .width(cardWidth)
-                            .heightIn(max = cardMaxHeight)
-                            // Surface draws its background to the shape but does not clip
-                            // children; without this the scrolling content escapes the card.
-                            .clip(RoundedCornerShape(28.dp)),
-                    ) {
-                        Column {
+    val sheetBody: @Composable (Modifier) -> Unit = { sheetModifier ->
+                        Column(sheetModifier) {
                             Column(
                                 modifier = Modifier
-                                    .weight(1f, fill = false)
+                                    .weight(1f, fill = embedded)
                                     .verticalScroll(rememberScrollState())
                                     .padding(horizontal = 16.dp, vertical = 16.dp),
                             ) {
-                                Text(
-                                    stringResource(R.string.download_video_as),
-                                    style = MaterialTheme.typography.titleLarge.copy(fontSize = 19.sp),
-                                    fontWeight = FontWeight.Bold,
-                                    color = VrkaTokens.TextPrimary,
-                                )
+                                if (header != null) {
+                                    header()
+                                } else {
+                                    Text(
+                                        stringResource(R.string.download_video_as),
+                                        style = MaterialTheme.typography.titleLarge.copy(fontSize = 19.sp),
+                                        fontWeight = FontWeight.Bold,
+                                        color = VrkaTokens.TextPrimary,
+                                    )
+                                }
 
                                 Spacer(Modifier.height(14.dp))
                                 ShareSectionLabel(stringResource(R.string.section_music))
@@ -365,6 +333,56 @@ internal fun ShareConfigSheet(
                                 )
                             }
                         }
+    }
+
+    BackHandler { onDismiss() }
+
+    if (embedded) {
+        Box(modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars)) {
+            sheetBody(Modifier.fillMaxSize())
+        }
+        return
+    }
+
+    val entryState = remember { MutableTransitionState(false).apply { targetState = true } }
+    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+        val cardWidth = shareCardWidth(maxWidth)
+        val cardMaxHeight = shareCardMaxHeight(maxHeight)
+        AnimatedVisibility(
+            visibleState = entryState,
+            enter = fadeIn(tween(160)) + slideInVertically(tween(220)) { height -> height / 12 },
+            modifier = Modifier.fillMaxSize(),
+        ) {
+            Box(modifier = Modifier.fillMaxSize()) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(Color.Black.copy(alpha = SHARE_CARD_SCRIM_ALPHA))
+                        .clickable(
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = null,
+                            onClick = onDismiss,
+                        ),
+                )
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .windowInsetsPadding(WindowInsets.navigationBars)
+                        .padding(bottom = 12.dp),
+                ) {
+                    Surface(
+                        shape = RoundedCornerShape(28.dp),
+                        color = VrkaTokens.SurfaceElevated,
+                        contentColor = VrkaTokens.TextPrimary,
+                        shadowElevation = 24.dp,
+                        modifier = Modifier
+                            .width(cardWidth)
+                            .heightIn(max = cardMaxHeight)
+                            // Surface draws its background to the shape but does not clip
+                            // children; without this the scrolling content escapes the card.
+                            .clip(RoundedCornerShape(28.dp)),
+                    ) {
+                        sheetBody(Modifier)
                     }
                 }
             }
