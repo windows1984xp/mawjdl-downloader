@@ -58,6 +58,21 @@ class ShareReceiverActivity : ComponentActivity() {
             finishAndRemoveTask()
             return
         }
+        // Start the size lookup right now, before the sheet is even drawn; the sheet's rows
+        // join this same lookup instead of starting their own.
+        sharedLink?.let { shared ->
+            val manager = vrkaApplication.downloads
+            Thread {
+                runCatching {
+                    kotlinx.coroutines.runBlocking {
+                        manager.estimateSize(
+                            ShareRequestBuilder.build(shared.url, ShareSheetPreferences(), ShareMediaType.VIDEO),
+                            false,
+                        )
+                    }
+                }
+            }.start()
+        }
         enableEdgeToEdge()
         setContent {
             ShareReceiverContent()
