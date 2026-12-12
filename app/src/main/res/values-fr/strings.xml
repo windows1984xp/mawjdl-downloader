@@ -12,7 +12,7 @@
     <string name="action_share">Partager</string>
     <string name="active_download_title">Téléchargement actif</string>
     <string name="cd_dismiss_download_strip">Fermer la barre de téléchargement actif</string>
-    <string name="app_name">VRKA</string>
+    <string name="app_name">MawjDl</string>
     <string name="app_update_downloading">Téléchargement de la version %1$s</string>
     <string name="app_update_notification_channel">Mises à jour de l\'application</string>
     <string name="app_update_notification_channel_description">Progression du téléchargement et alertes d\'installation</string>

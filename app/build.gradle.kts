@@ -58,7 +58,7 @@ extensions.configure<ApplicationExtension> {
     }
 
     defaultConfig {
-        applicationId = "com.mvrk.vrka"
+        applicationId = "app.mawjdl"
         minSdk {
             version = release(26)
         }
@@ -174,7 +174,7 @@ androidComponents {
         if (variant.name == "devRelease") {
             variant.outputs.forEach { output ->
                 output.outputFileName.set(
-                    output.versionName.map { "VRKA-v$it-dev.apk" },
+                    output.versionName.map { "MawjDl-v$it-dev.apk" },
                 )
             }
         }
