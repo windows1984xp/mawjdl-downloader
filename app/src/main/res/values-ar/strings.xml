@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="about_author">بواسطة MVRK</string>
-    <string name="about_logo_desc">شعار VRKA</string>
-    <string name="about_version">VRKA v%1$s</string>
+    <string name="about_logo_desc">شعار موج</string>
+    <string name="about_version">موج v%1$s</string>
     <string name="action_delete">حذف</string>
     <string name="action_interact">تفاعل</string>
     <string name="action_open">فتح</string>
@@ -20,7 +20,7 @@
     <string name="app_update_downloading">جارٍ تنزيل الإصدار %1$s</string>
     <string name="app_update_notification_channel">تحديثات التطبيق</string>
     <string name="app_update_notification_channel_description">تقدم تنزيل تحديث التطبيق وتنبيهات التثبيت</string>
-    <string name="app_update_ready_message">تطبيق VRKA Android %1$s جاهز للتثبيت.</string>
+    <string name="app_update_ready_message">تطبيق موج Android %1$s جاهز للتثبيت.</string>
     <string name="app_update_ready_title">التحديث جاهز</string>
     <string name="audio_desc_mp3">صوت مضغوط. معدل بت قابل للتحديد (128–320 كيلوبت/ثانية).</string>
     <string name="audio_desc_opus">تفضيل نسخ دفق Opus الأصلي عند توفره؛ تحويل بديل إذا لم يكن المصدر Opus.</string>
@@ -150,7 +150,7 @@
     <string name="estimate_playlist_per_item_hint">سيتم تقدير وتنزيل عناصر قائمة التشغيل بشكل فردي في قائمة الانتظار.</string>
     <string name="estimate_skip_future">عدم إظهار تقديرات الحجم قبل التنزيلات</string>
     <string name="estimate_unavailable">الحجم غير متاح</string>
-    <string name="estimate_unavailable_hint">تعذّر على VRKA قراءة الحجم لهذا الرابط. يمكنك إعادة المحاولة أو التنزيل على أي حال.</string>
+    <string name="estimate_unavailable_hint">تعذّر على موج قراءة الحجم لهذا الرابط. يمكنك إعادة المحاولة أو التنزيل على أي حال.</string>
     <string name="eta_format_hours">%1$d:%2$02d:%3$02d متبقٍ</string>
     <string name="eta_format_minutes">%1$d:%2$02d متبقٍ</string>
     <string name="failure_auth_detail">قد يتطلب المصدر جلسة متصفح مصادق عليها.</string>
@@ -174,7 +174,7 @@
     <string name="fallback_status_capturing">جارٍ التقاط الوسائط (تم رصد %1$d دفقاً)</string>
     <string name="fallback_status_prompt">اختر الخادم / اضغط تشغيل لبدء دفق الوسائط</string>
     <string name="font_system">خط النظام</string>
-    <string name="font_vrka">خط VRKA</string>
+    <string name="font_vrka">خط موج</string>
     <string name="header_custom_count">رؤوس مخصصة (%1$d)</string>
     <string name="header_name">اسم الرأس</string>
     <string name="header_origin">رابط المصدر (Origin)</string>
@@ -206,13 +206,13 @@
     <string name="nav_queue">قائمة الانتظار</string>
     <string name="nav_settings">الإعدادات</string>
     <string name="notification_channel_active_downloads">التنزيلات النشطة</string>
-    <string name="notification_channel_active_downloads_description">تقدم التنزيلات التي بدأت في VRKA</string>
+    <string name="notification_channel_active_downloads_description">تقدم التنزيلات التي بدأت في موج</string>
     <string name="notification_channel_completed_downloads">التنزيلات المكتملة</string>
     <string name="notification_channel_completed_downloads_description">تنبيه عند حفظ تنزيل</string>
     <string name="notification_download_completed">اكتمل التنزيل · %1$s</string>
     <string name="notification_download_completed_files">اكتمل التنزيل · %1$d ملفات · %2$s</string>
-    <string name="notification_default_title">تنزيل VRKA</string>
-    <string name="notification_downloads_interrupted_text">أوقف Android جلسة التنزيل في الخلفية. افتح VRKA لمراجعة قائمة الانتظار.</string>
+    <string name="notification_default_title">تنزيل موج</string>
+    <string name="notification_downloads_interrupted_text">أوقف Android جلسة التنزيل في الخلفية. افتح موج لمراجعة قائمة الانتظار.</string>
     <string name="notification_downloads_interrupted_title">تم إيقاف التنزيلات مؤقتًا</string>
     <string name="notification_preparing_download">جارٍ تجهيز التنزيل</string>
     <string name="opt_auto_captions">تضمين الترجمة المولدة تلقائياً</string>
@@ -240,7 +240,7 @@
     <string name="pref_ad_blocking">حظر الإعلانات والمتتبعات</string>
     <string name="pref_amoled">أسود AMOLED</string>
     <string name="pref_app_language">لغة التطبيق</string>
-    <string name="pref_app_language_desc">اختر لغتك المفضلة لتطبيق VRKA</string>
+    <string name="pref_app_language_desc">اختر لغتك المفضلة لتطبيق موج</string>
     <string name="pref_browser_engine">محرك المتصفح</string>
     <string name="pref_browser_session">جلسة المتصفح</string>
     <string name="pref_concurrent_downloads">التنزيلات المتزامنة</string>
@@ -268,7 +268,7 @@
     <string name="readout_video">فيديو · %1$s · 60 إطاراً %2$s</string>
     <string name="readout_wav">WAV · PCM غير مضغوط</string>
     <string name="runtime_add">إضافة fork مخصص</string>
-    <string name="runtime_add_desc">أدخل مستودع GitHub عامًا. ينزّل VRKA ملف "yt-dlp" فقط ويثبّت SHA-256 ويتحقق من تشغيله.</string>
+    <string name="runtime_add_desc">أدخل مستودع GitHub عامًا. ينزّل موج ملف "yt-dlp" فقط ويثبّت SHA-256 ويتحقق من تشغيله.</string>
     <string name="runtime_add_title">إضافة fork مخصص لـ yt-dlp</string>
     <string name="runtime_badge_update">تحديث</string>
     <string name="runtime_busy">جارٍ تحديث إصدار yt-dlp…</string>
@@ -392,7 +392,7 @@
     <string name="pref_manage_templates">قوالب الأوامر المخصصة</string>
     <string name="summary_manage_templates">إضافة أو تعديل أو تحديد قوائم وسائط yt-dlp المخصصة</string>
     <string name="summary_theme_mode">اتباع إعداد النظام، فاتح دائمًا، أو داكن دائمًا</string>
-    <string name="summary_font_preference">التبديل بين خط VRKA المخصص وخط النظام</string>
+    <string name="summary_font_preference">التبديل بين خط موج المخصص وخط النظام</string>
     <string name="summary_components_updates">تحقق من yt-dlp وuBlock Origin أو حدّثهما</string>
     <string name="pref_ytdlp_channel">قناة تحديث yt-dlp</string>
     <string name="summary_ytdlp_channel">التبديل بين الإصدارات المستقرة والليلية</string>
@@ -401,7 +401,7 @@
     <string name="pref_storage_cleanup_recovery">تنظيف معلق</string>
     <string name="summary_storage_cleanup_recovery">إعادة محاولة مهام تنظيف التخزين المؤقت الفاشلة</string>
     <string name="summary_diagnostic_logs">فحص سجلات الأخطاء المحلية أو نسخها أو تصديرها أو مسحها</string>
-    <string name="pref_about_vrka">حول VRKA</string>
+    <string name="pref_about_vrka">حول موج</string>
     <string name="summary_about_vrka">تفاصيل الإصدار ومعلومات الإصدار ومشروع GitHub</string>
     <string name="live_alert_short_paused">متوقف</string>
     <string name="status_processing">جارٍ المعالجة</string>
@@ -463,7 +463,7 @@
     <string name="component_installed_label">المُثبَّت</string>
     <string name="component_new_label">الجديد</string>
     <string name="component_verification_notice">يتم التحقق من التحديثات قبل التثبيت: يتحقق yt-dlp من تواقيع OpenPGP، ويتحقق uBlock Origin من بصمات SHA-256 المثبتة.</string>
-    <string name="desc_check_updates_frequency">اختر عدد مرات فحص VRKA لتحديثات التطبيق والمكوّنات</string>
+    <string name="desc_check_updates_frequency">اختر عدد مرات فحص موج لتحديثات التطبيق والمكوّنات</string>
     <string name="desc_update_wifi_only">انتظر اتصال Wi-Fi غير محدود قبل تنزيل التحديثات</string>
     <string name="pref_check_updates_frequency">الفحص التلقائي</string>
     <string name="pref_update_wifi_only">تنزيل التحديثات عبر Wi-Fi فقط</string>
@@ -500,11 +500,11 @@
     <string name="alert_style_classic_desc">إشعار تقدم عادي في لوحة الإشعارات. بدون شريحة في شريط الحالة.</string>
     <string name="alert_style_unavailable_here">يتطلب أندرويد 16 أو أحدث.</string>
     <string name="live_alert_permission_title">التنبيهات المباشرة في أندرويد</string>
-    <string name="live_alert_permission_summary">يقرر أندرويد ما إذا كان يمكن لـ VRKA إظهار التنبيهات المباشرة.</string>
+    <string name="live_alert_permission_summary">يقرر أندرويد ما إذا كان يمكن لـ موج إظهار التنبيهات المباشرة.</string>
     <string name="live_alert_permission_allowed">مسموح</string>
     <string name="live_alert_permission_blocked">محظور</string>
     <string name="btn_open_live_alert_settings">فتح إعدادات إشعارات التنبيهات المباشرة في أندرويد</string>
-    <string name="live_alert_blocked_warning">أندرويد يحظر التنبيهات المباشرة. يعرض VRKA إشعارًا كلاسيكيًا بدلاً من ذلك حتى تسمح به.</string>
+    <string name="live_alert_blocked_warning">أندرويد يحظر التنبيهات المباشرة. يعرض موج إشعارًا كلاسيكيًا بدلاً من ذلك حتى تسمح به.</string>
     <string name="about_check_updates_title">التحقق من التحديثات</string>
     <string name="about_components_summary">yt-dlp وuBlock Origin وGeckoView وFFmpeg</string>
     <string name="about_source_code_summary">MaverickRox/VRKA-Android</string>
@@ -516,15 +516,15 @@
     <string name="ytdlp_build_verification_row">التحقق</string>
     <string name="ytdlp_build_sha_pinned">SHA-256 مثبت</string>
     <string name="ytdlp_status_up_to_date">محدّث</string>
-    <string name="desc_custom_commands_off">متوقف. يستخدم VRKA خيارات التنزيل العادية.</string>
+    <string name="desc_custom_commands_off">متوقف. يستخدم موج خيارات التنزيل العادية.</string>
     <string name="desc_custom_commands_on_template">مفعّل. يستخدم القالب: %1$s.</string>
-    <string name="custom_commands_helper_short">القوالب قوائم بخيارات yt-dlp. يحظر VRKA الخيارات التي قد تغيّر مكان حفظ الملفات أو تنفّذ أوامر أو ترسل بيانات اعتماد.</string>
-    <string name="custom_commands_helper_long">يتحكم VRKA في مجلد التنزيل المؤقت. المحاولة المخصصة الفاشلة يمكنها استخدام البديل في المتصفح، وهو يتجاهل القالب. مسارات الإخراج غير الآمنة وخطافات الصدفة وترويسات بيانات الاعتماد محظورة دائمًا. تُقبل فقط الخيارات المدرجة في قائمة VRKA المسموح بها.</string>
+    <string name="custom_commands_helper_short">القوالب قوائم بخيارات yt-dlp. يحظر موج الخيارات التي قد تغيّر مكان حفظ الملفات أو تنفّذ أوامر أو ترسل بيانات اعتماد.</string>
+    <string name="custom_commands_helper_long">يتحكم موج في مجلد التنزيل المؤقت. المحاولة المخصصة الفاشلة يمكنها استخدام البديل في المتصفح، وهو يتجاهل القالب. مسارات الإخراج غير الآمنة وخطافات الصدفة وترويسات بيانات الاعتماد محظورة دائمًا. تُقبل فقط الخيارات المدرجة في قائمة موج المسموح بها.</string>
     <string name="custom_commands_learn_more">معرفة المزيد</string>
     <string name="custom_commands_learn_less">عرض أقل</string>
     <string name="menu_template_actions">إجراءات القالب</string>
     <string name="settings_label_custom_builds">بناءات مخصصة</string>
-    <string name="custom_builds_trust_warning">تعمل البناءات المخصصة بأذونات VRKA. ثبّت فقط البناءات التي تثق بها.</string>
+    <string name="custom_builds_trust_warning">تعمل البناءات المخصصة بأذونات موج. ثبّت فقط البناءات التي تثق بها.</string>
     <string name="about_action_check_now">تحقق الآن</string>
     <string name="about_action_update">تحديث</string>
     <string name="about_action_view">عرض</string>
@@ -562,10 +562,10 @@
         <item quantity="other">%1$d عنصر بانتظار الإزالة.</item>
     </plurals>
     <string name="notification_status_action_needed">يلزم إجراء</string>
-    <string name="alert_status_notifications_off_never_asked">الإشعارات متوقفة لتطبيق VRKA.</string>
-    <string name="alert_status_notifications_blocked">يحظر أندرويد الإشعارات لتطبيق VRKA.</string>
-    <string name="alert_status_live_blocked">يحظر أندرويد التنبيهات المباشرة لتطبيق VRKA.</string>
-    <string name="alert_status_channel_blocked">إحدى قنوات إشعارات VRKA متوقفة.</string>
+    <string name="alert_status_notifications_off_never_asked">الإشعارات متوقفة لتطبيق موج.</string>
+    <string name="alert_status_notifications_blocked">يحظر أندرويد الإشعارات لتطبيق موج.</string>
+    <string name="alert_status_live_blocked">يحظر أندرويد التنبيهات المباشرة لتطبيق موج.</string>
+    <string name="alert_status_channel_blocked">إحدى قنوات إشعارات موج متوقفة.</string>
     <string name="alert_status_live_ready">التنبيهات المباشرة جاهزة.</string>
     <string name="alert_status_using_classic_fallback">يتم استخدام الإشعار الكلاسيكي حتى يتم إصلاح ذلك.</string>
     <string name="btn_allow_notifications">السماح بالإشعارات</string>

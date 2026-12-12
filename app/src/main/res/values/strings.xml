@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="about_author">By MVRK</string>
-    <string name="about_logo_desc">VRKA Logo</string>
-    <string name="about_version">VRKA v%1$s</string>
+    <string name="about_logo_desc">MawjDl Logo</string>
+    <string name="about_version">MawjDl v%1$s</string>
     <string name="action_delete">Delete</string>
     <string name="action_interact">Interact</string>
     <string name="action_open">Open</string>
@@ -20,7 +20,7 @@
     <string name="app_update_downloading">Downloading version %1$s</string>
     <string name="app_update_notification_channel">App updates</string>
     <string name="app_update_notification_channel_description">Application update download progress and ready-to-install alerts</string>
-    <string name="app_update_ready_message">VRKA Android %1$s is ready to install.</string>
+    <string name="app_update_ready_message">MawjDl Android %1$s is ready to install.</string>
     <string name="app_update_ready_title">Update ready</string>
     <string name="audio_desc_mp3">Compressed audio. Selectable bitrate (128–320 kbps).</string>
     <string name="audio_desc_opus">Prefer native Opus stream copy when available; transcode fallback if non-Opus source.</string>
@@ -150,7 +150,7 @@ Are you sure you want to enable concurrent downloads?</string>
     <string name="estimate_playlist_per_item_hint">Playlist items will be estimated and downloaded individually in queue.</string>
     <string name="estimate_skip_future">Don\'t show size estimates before downloads</string>
     <string name="estimate_unavailable">Size unavailable</string>
-    <string name="estimate_unavailable_hint">VRKA could not read a size for this link. You can retry or download anyway.</string>
+    <string name="estimate_unavailable_hint">MawjDl could not read a size for this link. You can retry or download anyway.</string>
     <string name="eta_format_hours">%1$d:%2$02d:%3$02d left</string>
     <string name="eta_format_minutes">%1$d:%2$02d left</string>
     <string name="failure_auth_detail">The source may require an authenticated browser session.</string>
@@ -174,7 +174,7 @@ Are you sure you want to enable concurrent downloads?</string>
     <string name="fallback_status_capturing">Capturing media (%1$d stream(s) observed)</string>
     <string name="fallback_status_prompt">Select server / Press Play to initiate media stream</string>
     <string name="font_system">System font</string>
-    <string name="font_vrka">VRKA font</string>
+    <string name="font_vrka">MawjDl font</string>
     <string name="header_custom_count">Custom Headers (%1$d)</string>
     <string name="header_name">Header Name</string>
     <string name="header_origin">Origin URL</string>
@@ -206,13 +206,13 @@ Are you sure you want to enable concurrent downloads?</string>
     <string name="nav_queue">Queue</string>
     <string name="nav_settings">Settings</string>
     <string name="notification_channel_active_downloads">Active downloads</string>
-    <string name="notification_channel_active_downloads_description">Progress for downloads started in VRKA</string>
+    <string name="notification_channel_active_downloads_description">Progress for downloads started in MawjDl</string>
     <string name="notification_channel_completed_downloads">Completed downloads</string>
     <string name="notification_channel_completed_downloads_description">Alerts when a download is saved</string>
     <string name="notification_download_completed">Download completed · %1$s</string>
     <string name="notification_download_completed_files">Download completed · %1$d files · %2$s</string>
-    <string name="notification_default_title">VRKA download</string>
-    <string name="notification_downloads_interrupted_text">Android stopped the background download session. Open VRKA to review your queue.</string>
+    <string name="notification_default_title">MawjDl download</string>
+    <string name="notification_downloads_interrupted_text">Android stopped the background download session. Open MawjDl to review your queue.</string>
     <string name="notification_downloads_interrupted_title">Downloads paused</string>
     <string name="notification_preparing_download">Preparing download</string>
     <string name="opt_auto_captions">Include auto-generated captions</string>
@@ -240,7 +240,7 @@ Are you sure you want to enable concurrent downloads?</string>
     <string name="pref_ad_blocking">Ad and Tracker Blocking</string>
     <string name="pref_amoled">AMOLED Black</string>
     <string name="pref_app_language">App Language</string>
-    <string name="pref_app_language_desc">Choose your preferred language for VRKA</string>
+    <string name="pref_app_language_desc">Choose your preferred language for MawjDl</string>
     <string name="pref_browser_engine">Browser Engine</string>
     <string name="pref_browser_session">Browser Session</string>
     <string name="pref_concurrent_downloads">Concurrent Downloads</string>
@@ -268,7 +268,7 @@ Are you sure you want to enable concurrent downloads?</string>
     <string name="readout_video">Video · %1$s · 60 FPS %2$s</string>
     <string name="readout_wav">WAV · Uncompressed PCM</string>
     <string name="runtime_add">Add custom fork</string>
-    <string name="runtime_add_desc">Enter a public GitHub repository. VRKA downloads only the "yt-dlp" asset, pins its SHA-256, and verifies execution.</string>
+    <string name="runtime_add_desc">Enter a public GitHub repository. MawjDl downloads only the "yt-dlp" asset, pins its SHA-256, and verifies execution.</string>
     <string name="runtime_add_title">Add custom yt-dlp fork</string>
     <string name="runtime_badge_update">UPDATE</string>
     <string name="runtime_busy">Updating yt-dlp build…</string>
@@ -398,7 +398,7 @@ Are you sure you want to enable concurrent downloads?</string>
     <string name="pref_manage_templates">Custom Command Templates</string>
     <string name="summary_manage_templates">Add, edit, or select custom yt-dlp argument lists</string>
     <string name="summary_theme_mode">Follow system setting, always light, or always dark</string>
-    <string name="summary_font_preference">Switch between VRKA custom typography and device system font</string>
+    <string name="summary_font_preference">Switch between MawjDl custom typography and device system font</string>
     <string name="summary_components_updates">Check or update yt-dlp and uBlock Origin</string>
     <string name="pref_ytdlp_channel">yt-dlp Update Channel</string>
     <string name="summary_ytdlp_channel">Switch between Stable and Nightly releases</string>
@@ -407,7 +407,7 @@ Are you sure you want to enable concurrent downloads?</string>
     <string name="pref_storage_cleanup_recovery">Cleanup Pending</string>
     <string name="summary_storage_cleanup_recovery">Retry failed temporary storage cleanup tasks</string>
     <string name="summary_diagnostic_logs">Inspect, copy, export, or clear local error logs</string>
-    <string name="pref_about_vrka">About VRKA</string>
+    <string name="pref_about_vrka">About MawjDl</string>
     <string name="summary_about_vrka">Version details, release info, and GitHub project</string>
     <string name="live_alert_short_paused">Paused</string>
     <string name="status_processing">Processing</string>
@@ -469,7 +469,7 @@ Are you sure you want to enable concurrent downloads?</string>
     <string name="component_installed_label">Installed</string>
     <string name="component_new_label">New</string>
     <string name="component_verification_notice">Updates are verified before installation: yt-dlp releases verify OpenPGP signatures, and uBlock Origin verifies pinned SHA-256 checksums.</string>
-    <string name="desc_check_updates_frequency">Choose how often VRKA checks for app and component updates</string>
+    <string name="desc_check_updates_frequency">Choose how often MawjDl checks for app and component updates</string>
     <string name="desc_update_wifi_only">Wait for an unmetered Wi-Fi connection before downloading updates</string>
     <string name="pref_check_updates_frequency">Automatic Checks</string>
     <string name="pref_update_wifi_only">Download Updates on Wi-Fi Only</string>
@@ -506,11 +506,11 @@ Are you sure you want to enable concurrent downloads?</string>
     <string name="alert_style_classic_desc">A normal progress notification in the notification panel. No status bar pill.</string>
     <string name="alert_style_unavailable_here">Needs Android 16 or newer.</string>
     <string name="live_alert_permission_title">Live Alerts in Android</string>
-    <string name="live_alert_permission_summary">Android decides whether VRKA may show Live alerts.</string>
+    <string name="live_alert_permission_summary">Android decides whether MawjDl may show Live alerts.</string>
     <string name="live_alert_permission_allowed">Allowed</string>
     <string name="live_alert_permission_blocked">Blocked</string>
     <string name="btn_open_live_alert_settings">Open Android Live Alerts Notification settings</string>
-    <string name="live_alert_blocked_warning">Android is blocking Live alerts. VRKA shows a classic notification instead until you allow it.</string>
+    <string name="live_alert_blocked_warning">Android is blocking Live alerts. MawjDl shows a classic notification instead until you allow it.</string>
     <string name="about_check_updates_title">Check for Updates</string>
     <string name="about_components_summary">yt-dlp, uBlock Origin, GeckoView and FFmpeg</string>
     <string name="about_source_code_summary">MaverickRox/VRKA-Android</string>
@@ -522,15 +522,15 @@ Are you sure you want to enable concurrent downloads?</string>
     <string name="ytdlp_build_verification_row">Verification</string>
     <string name="ytdlp_build_sha_pinned">SHA-256 pinned</string>
     <string name="ytdlp_status_up_to_date">Up to date</string>
-    <string name="desc_custom_commands_off">Off. VRKA uses its normal download options.</string>
+    <string name="desc_custom_commands_off">Off. MawjDl uses its normal download options.</string>
     <string name="desc_custom_commands_on_template">On. Using template: %1$s.</string>
-    <string name="custom_commands_helper_short">Templates are lists of yt-dlp options. VRKA blocks options that could change where files are saved, run commands or send credentials.</string>
-    <string name="custom_commands_helper_long">VRKA controls the temporary download folder. A failed custom attempt can still use Browser Fallback, which ignores the template. Unsafe output paths, shell hooks and credential headers are always blocked. Only options on the VRKA allowlist are accepted.</string>
+    <string name="custom_commands_helper_short">Templates are lists of yt-dlp options. MawjDl blocks options that could change where files are saved, run commands or send credentials.</string>
+    <string name="custom_commands_helper_long">MawjDl controls the temporary download folder. A failed custom attempt can still use Browser Fallback, which ignores the template. Unsafe output paths, shell hooks and credential headers are always blocked. Only options on the MawjDl allowlist are accepted.</string>
     <string name="custom_commands_learn_more">Learn more</string>
     <string name="custom_commands_learn_less">Show less</string>
     <string name="menu_template_actions">Template actions</string>
     <string name="settings_label_custom_builds">Custom Builds</string>
-    <string name="custom_builds_trust_warning">Custom builds run with VRKA\'s permissions. Only install builds you trust.</string>
+    <string name="custom_builds_trust_warning">Custom builds run with MawjDl\'s permissions. Only install builds you trust.</string>
     <string name="about_action_check_now">Check Now</string>
     <string name="about_action_update">Update</string>
     <string name="about_action_view">View</string>
@@ -564,10 +564,10 @@ Are you sure you want to enable concurrent downloads?</string>
         <item quantity="other">%1$d items waiting to be removed.</item>
     </plurals>
     <string name="notification_status_action_needed">Action Needed</string>
-    <string name="alert_status_notifications_off_never_asked">Notifications are off for VRKA.</string>
-    <string name="alert_status_notifications_blocked">Android is blocking notifications for VRKA.</string>
-    <string name="alert_status_live_blocked">Android is blocking Live alerts for VRKA.</string>
-    <string name="alert_status_channel_blocked">A VRKA notification channel is turned off.</string>
+    <string name="alert_status_notifications_off_never_asked">Notifications are off for MawjDl.</string>
+    <string name="alert_status_notifications_blocked">Android is blocking notifications for MawjDl.</string>
+    <string name="alert_status_live_blocked">Android is blocking Live alerts for MawjDl.</string>
+    <string name="alert_status_channel_blocked">A MawjDl notification channel is turned off.</string>
     <string name="alert_status_live_ready">Live alerts are ready.</string>
     <string name="alert_status_using_classic_fallback">Using the Classic notification until this is fixed.</string>
     <string name="btn_allow_notifications">Allow Notifications</string>
