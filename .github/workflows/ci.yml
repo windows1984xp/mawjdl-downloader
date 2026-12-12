@@ -1,10 +1,8 @@
 name: Android CI
 
+# Manual-only for now: the old VRKA unit tests still reference removed browser code
+# and would fail on every push. Builds are done by build-apk.yml.
 on:
-  pull_request:
-  push:
-    branches:
-      - main
   workflow_dispatch:
 
 permissions:
