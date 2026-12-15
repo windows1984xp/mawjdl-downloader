@@ -75,5 +75,3 @@ class BackdropFreeze {
     }
 }
 
-@Composable
-fun rememberBackdropFreeze(): BackdropFreeze = remember { BackdropFreeze() }

@@ -42,36 +42,3 @@ data class ChallengeSignal(
     val timestamp: Long = System.currentTimeMillis(),
 )
 
-data class MediaStreamCandidate(
-    val id: String,
-    val url: String,
-    val pageUrl: String = "",
-    val title: String = "",
-    val kind: String = "Video", // HLS, DASH, Video, Audio
-    val resolution: String = "", // e.g. "1920x1080", "1080p"
-    val mimeType: String = "",
-    val headers: Map<String, String> = emptyMap(),
-    val source: String = "network", // network, dom, playlist
-    val userStarted: Boolean = false,
-    val primaryPlayer: Boolean = false,
-    val playing: Boolean? = null,
-    val width: Int? = null,
-    val height: Int? = null,
-    val durationSeconds: Double? = null,
-    val nuisanceScore: Int = 0,
-    val withheldHeaderCount: Int = 0,
-    val timestamp: Long = System.currentTimeMillis(),
-) {
-    val displayTitle: String
-        get() = when {
-            title.isNotBlank() -> title
-            resolution.isNotBlank() -> "$kind ($resolution)"
-            else -> "$kind Stream"
-        }
-
-    val displaySubtitle: String
-        get() = when {
-            url.length > 55 -> url.take(28) + "..." + url.takeLast(24)
-            else -> url
-        }
-}

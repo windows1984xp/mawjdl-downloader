@@ -645,27 +645,4 @@ internal enum class FallbackOverlayPromptMode {
     PRESS_PLAY,
 }
 
-internal fun resolveFallbackOverlayPromptMode(
-    engineState: EngineDownloadState,
-    candidateCount: Int,
-    hasVerificationChallenge: Boolean,
-): FallbackOverlayPromptMode = when {
-    engineState == EngineDownloadState.BROWSER_INTERACTION_REQUIRED || hasVerificationChallenge ->
-        FallbackOverlayPromptMode.VERIFICATION_REQUIRED
-    candidateCount > 0 -> FallbackOverlayPromptMode.CAPTURING_MEDIA
-    else -> FallbackOverlayPromptMode.PRESS_PLAY
-}
 
-internal fun resolveFallbackOverlayStatus(
-    context: Context,
-    engineState: EngineDownloadState,
-    candidateCount: Int,
-    hasVerificationChallenge: Boolean,
-): String = when (resolveFallbackOverlayPromptMode(engineState, candidateCount, hasVerificationChallenge)) {
-    FallbackOverlayPromptMode.VERIFICATION_REQUIRED ->
-        context.getString(R.string.fallback_verification_required_prompt)
-    FallbackOverlayPromptMode.CAPTURING_MEDIA ->
-        context.getString(R.string.fallback_capturing_streams, candidateCount)
-    FallbackOverlayPromptMode.PRESS_PLAY ->
-        context.getString(R.string.fallback_press_play_prompt)
-}

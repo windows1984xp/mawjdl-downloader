@@ -60,58 +60,6 @@ private val NeverFrozen: () -> Boolean = { false }
 /** Defensive cap on a loop-bucket pool's size — see [DrawBackdropNode.drawBucketedLayer]. */
 private const val LoopPoolMaxSize = 64
 
-fun Modifier.drawPlainBackdrop(
-    backdrop: Backdrop,
-    shape: () -> Shape,
-    effects: BackdropEffectScope.() -> Unit,
-    layerBlock: (GraphicsLayerScope.() -> Unit)? = null,
-    exportedBackdrop: LayerBackdrop? = null,
-    onDrawBehind: (DrawScope.() -> Unit)? = null,
-    onDrawBackdrop: DrawScope.(drawBackdrop: DrawScope.() -> Unit) -> Unit = DefaultOnDrawBackdrop,
-    onDrawSurface: (DrawScope.() -> Unit)? = null,
-    onDrawFront: (DrawScope.() -> Unit)? = null,
-    // Vendored addition: same meaning as [drawBackdrop]'s parameter of the same
-    // name — record the backdrop at this fraction of the surface resolution so
-    // the RenderEffect chain processes far fewer pixels. Callers must
-    // pre-multiply pixel-sized effect parameters (blur radius) by the same
-    // factor; the blur hides the upscaling. 1f keeps full resolution.
-    backdropScale: Float = 1f,
-    // While this returns true the surface reuses its last recorded backdrop
-    // instead of re-capturing the source. Meant for the frames of a transition
-    // that animates the surface's size or position: those change every frame, so
-    // the size/offset checks below force a fresh full-screen capture (plus the
-    // whole effect chain) on every one of them. Measured on the search
-    // transition: 9 frames at a 250-450ms median with the nav bar's glass on,
-    // versus 77 frames at 42ms with it off. The bar is moving and heavily
-    // blurred for those ~300ms, so reusing the previous capture is not visible.
-    frozen: () -> Boolean = NeverFrozen
-): Modifier {
-    val shapeProvider = ShapeProvider(shape)
-    return this
-        .then(
-            if (layerBlock != null) {
-                Modifier.graphicsLayer(layerBlock)
-            } else {
-                Modifier
-            }
-        )
-        .then(
-            DrawBackdropElement(
-                backdrop = backdrop,
-                shapeProvider = shapeProvider,
-                effects = effects,
-                layerBlock = layerBlock,
-                exportedBackdrop = exportedBackdrop,
-                onDrawBehind = onDrawBehind,
-                onDrawBackdrop = onDrawBackdrop,
-                onDrawSurface = onDrawSurface,
-                onDrawFront = onDrawFront,
-                backdropScale = backdropScale.coerceIn(0.05f, 1f),
-                frozen = frozen,
-                loopBucket = null
-            )
-        )
-}
 
 fun Modifier.drawBackdrop(
     backdrop: Backdrop,

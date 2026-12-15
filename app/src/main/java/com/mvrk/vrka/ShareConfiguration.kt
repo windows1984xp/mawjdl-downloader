@@ -160,5 +160,4 @@ class ShareIntentTracker(
     }
 }
 
-internal fun String.hostLabel(): String =
     runCatching { java.net.URI(this).host?.removePrefix("www.") }.getOrNull().orEmpty().ifBlank { this }

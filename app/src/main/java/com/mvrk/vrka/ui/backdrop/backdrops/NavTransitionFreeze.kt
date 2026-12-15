@@ -56,33 +56,3 @@ fun rememberNavTransitionFreeze(currentRoute: String?): NavTransitionFreeze {
     return freeze
 }
 
-/**
- * Same freeze, driven by a [PagerState] settling instead of a route change.
- *
- * The main tabs are pages of one HorizontalPager, not NavHost destinations, so a tab
- * switch changes no route -- [rememberNavTransitionFreeze] never fired for it. Nor did
- * [BackdropFreeze]: `animateScrollToPage` mutates the pager state directly and does not
- * dispatch nested scroll the way a gesture or fling does, so the scroll-driven freeze
- * saw nothing either. The app backdrop therefore re-recorded the entire tree on every
- * frame of every tab switch -- the same per-frame cost already measured and fixed for
- * scroll (47ms of layer.record vs 1.9ms), on the single most-used interaction in the app.
- *
- * Re-marks every frame while the pager is in motion rather than once at the start,
- * because a tab animation outlasts the fixed freeze window and would otherwise thaw
- * mid-slide. [isScrollInProgress] is read in a coroutine, never inside `frozen` --
- * a snapshot read there runs in the draw phase and re-invalidates every frame forever.
- */
-@Composable
-fun rememberPagerTransitionFreeze(pagerState: PagerState): NavTransitionFreeze {
-    val freeze = remember { NavTransitionFreeze() }
-    LaunchedEffect(pagerState) {
-        snapshotFlow { pagerState.isScrollInProgress }
-            .collectLatest { scrolling ->
-                while (scrolling) {
-                    freeze.markTransitionStarted()
-                    withFrameNanos { }
-                }
-            }
-    }
-    return freeze
-}

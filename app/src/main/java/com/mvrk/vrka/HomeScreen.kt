@@ -128,13 +128,5 @@ internal fun PlaylistChoiceDialog(
     )
 }
 
-@Composable
-private fun SectionTitle(value: String) {
-    Text(
-        value,
-        style = MaterialTheme.typography.titleSmall,
-        modifier = Modifier.padding(top = 18.dp, bottom = 7.dp),
-    )
-}
 
 /** Language names for the subtitle summary; manual and automatic tracks are combined. */

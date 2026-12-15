@@ -49,20 +49,6 @@ private val GENERIC_MASTER_STEMS = setOf("master", "playlist", "manifest", "inde
 private val NUMERIC_STREAM_ID_RE = Regex("""\b\d{5,}\b""")
 private val WIDGET_RENDITION_SUFFIX_RE = Regex("""_(\d{3,4})p(?:\.m3u8)?$""", RegexOption.IGNORE_CASE)
 
-/**
- * True when a candidate URL has the generic sidebar live-widget signature.
- *
- * Sidebar/live-cam/ad HLS streams are addressed by a numeric stream id in the URL path
- * and a rendition suffix such as `_240p.m3u8`.
- */
-fun looksLikeLiveWidgetUrl(url: String): Boolean {
-    val path = try {
-        URI(url).path ?: ""
-    } catch (_: Exception) { return false }
-    if (!NUMERIC_STREAM_ID_RE.containsMatchIn(path)) return false
-    val leaf = path.substringAfterLast("/")
-    return WIDGET_RENDITION_SUFFIX_RE.containsMatchIn(leaf)
-}
 
 /**
  * Classify a URL and optional content-type into a [CandidateKind].

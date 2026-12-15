@@ -33,24 +33,6 @@ data class SizeEstimate(
     }
 }
 
-/**
- * Monotonic token source used to reject metadata responses that belong to an older
- * selection. Call [begin] before every preflight and [accepts] before applying a result.
- */
-class SizeEstimateGate {
-    private var generation = 0
-
-    @Synchronized
-    fun begin(): Int = ++generation
-
-    @Synchronized
-    fun invalidate() {
-        generation++
-    }
-
-    @Synchronized
-    fun accepts(token: Int): Boolean = token == generation
-}
 
 /** One selectable video height with the locally calculated size for that selection. */
 @Immutable

@@ -82,10 +82,6 @@ internal fun jobMediaSummary(context: Context, job: DownloadJob): String = when 
     }
 }
 
-internal fun isResumingOrRefreshingDetail(detail: String): Boolean {
-    val lower = detail.trim().lowercase()
-    return lower.startsWith("resuming") || lower.startsWith("refreshing link")
-}
 
 internal fun jobStatusLabel(job: DownloadJob): String = when {
     job.state == JobState.QUEUED && job.detail.contains("resuming", true) -> "Resuming…"
