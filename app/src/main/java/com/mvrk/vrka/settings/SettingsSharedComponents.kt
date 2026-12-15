@@ -927,6 +927,7 @@ internal fun <T> SettingsChoiceSheet(
  */
 internal const val COMPONENT_HEADER_STACK_WIDTH_DP = 320
 
+internal fun componentHeaderStacks(availableWidth: Dp): Boolean =
     availableWidth < COMPONENT_HEADER_STACK_WIDTH_DP.dp
 
 internal enum class ComponentCardAction {
