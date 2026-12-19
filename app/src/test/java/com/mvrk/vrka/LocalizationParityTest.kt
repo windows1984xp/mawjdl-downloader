@@ -21,18 +21,6 @@ class LocalizationParityTest {
         val locales = listOf(
             "values",
             "values-ar",
-            "values-bn",
-            "values-de",
-            "values-es",
-            "values-fr",
-            "values-gu",
-            "values-hi",
-            "values-kn",
-            "values-pt",
-            "values-pt-rBR",
-            "values-ta",
-            "values-te",
-            "values-zh-rCN",
         )
         val default = readStrings(File(resDir, "values/strings.xml"))
         assertTrue("default strings must not be empty", default.isNotEmpty())

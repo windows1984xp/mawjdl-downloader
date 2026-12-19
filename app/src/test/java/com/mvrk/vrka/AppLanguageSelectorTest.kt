@@ -14,83 +14,28 @@ import javax.xml.parsers.DocumentBuilderFactory
 
 class AppLanguageSelectorTest {
 
-    private val expectedEnglishNamesInOrder = listOf(
-        "Arabic",
-        "Bengali",
-        "Chinese (Simplified)",
-        "English",
-        "French",
-        "German",
-        "Gujarati",
-        "Hindi",
-        "Kannada",
-        "Portuguese (Brazil)",
-        "Portuguese (Portugal)",
-        "Spanish",
-        "Tamil",
-        "Telugu",
-    )
+    private val expectedEnglishNamesInOrder = listOf("Arabic", "English")
 
-    private val expectedLanguageCodes = listOf(
-        "ar",
-        "bn",
-        "zh-CN",
-        "en",
-        "fr",
-        "de",
-        "gu",
-        "hi",
-        "kn",
-        "pt-BR",
-        "pt",
-        "es",
-        "ta",
-        "te",
-    )
+    private val expectedLanguageCodes = listOf("ar", "en")
 
     @Test
-    fun testAll14LanguagesAvailableAndOrderedByEnglishName() {
+    fun testOnlyArabicAndEnglishAreAvailable() {
         val sorted = LocaleHelper.sortedLanguages
-        assertEquals("Must support exactly 14 application languages", 14, sorted.size)
-
-        val actualEnglishNames = sorted.map { it.englishName }
-        assertEquals(
-            "14 languages must be listed in exact ascending alphabetical order of English names",
-            expectedEnglishNamesInOrder,
-            actualEnglishNames,
-        )
-
-        val actualCodes = sorted.map { it.code }
-        assertEquals("Language codes must match expected set in order", expectedLanguageCodes, actualCodes)
-
-        // Portuguese (Brazil) and Portuguese (Portugal) must be distinct
-        val ptBr = sorted.firstOrNull { it.code == "pt-BR" }
-        val ptPt = sorted.firstOrNull { it.code == "pt" }
-        assertNotNull("Portuguese (Brazil) must be present", ptBr)
-        assertNotNull("Portuguese (Portugal) must be present", ptPt)
-        assertEquals("Portuguese (Brazil)", ptBr?.englishName)
-        assertEquals("Portuguese (Portugal)", ptPt?.englishName)
-        assertEquals("pt-BR", ptBr?.code)
-        assertEquals("pt", ptPt?.code)
-
-        // Simplified Chinese must be present
-        val zhCn = sorted.firstOrNull { it.code == "zh-CN" }
-        assertNotNull("Chinese (Simplified) must be present", zhCn)
-        assertEquals("Chinese (Simplified)", zhCn?.englishName)
-        assertEquals("zh-CN", zhCn?.code)
+        assertEquals(expectedEnglishNamesInOrder, sorted.map { it.englishName })
+        assertEquals(expectedLanguageCodes, sorted.map { it.code })
     }
 
     @Test
     fun testSystemDefaultIsAvailableAndAtTopOfSupportedLanguages() {
         val supported = LocaleHelper.supportedLanguages
-        assertEquals("supportedLanguages must contain System default + 14 languages", 15, supported.size)
+        assertEquals("supportedLanguages must contain System default + 2 languages", 3, supported.size)
 
         val firstItem = supported.first()
         assertEquals("First item must be System default with empty code", "", firstItem.code)
         assertEquals("System default", firstItem.englishName)
 
-        val remaining14 = supported.drop(1)
-        assertEquals(expectedEnglishNamesInOrder, remaining14.map { it.englishName })
+        val remaining = supported.drop(1)
+        assertEquals(expectedEnglishNamesInOrder, remaining.map { it.englishName })
     }
 
     @Test
@@ -102,46 +47,10 @@ class AppLanguageSelectorTest {
         // Non-English languages should display Native (English)
         val ar = LocaleHelper.sortedLanguages.first { it.code == "ar" }
         assertEquals("العربية (Arabic)", ar.displayLabel)
-
-        val gu = LocaleHelper.sortedLanguages.first { it.code == "gu" }
-        assertEquals("ગુજરાતી (Gujarati)", gu.displayLabel)
-
-        val zh = LocaleHelper.sortedLanguages.first { it.code == "zh-CN" }
-        assertEquals("简体中文 (Chinese (Simplified))", zh.displayLabel)
-
-        val ptBr = LocaleHelper.sortedLanguages.first { it.code == "pt-BR" }
-        assertEquals("Português (Brasil) (Portuguese (Brazil))", ptBr.displayLabel)
-
-        val ptPt = LocaleHelper.sortedLanguages.first { it.code == "pt" }
-        assertEquals("Português (Portugal) (Portuguese (Portugal))", ptPt.displayLabel)
     }
 
     @Test
     fun testTagNormalization() {
-        assertEquals("pt-BR", LocaleHelper.normalizeTag("pt-BR"))
-        assertEquals("pt-BR", LocaleHelper.normalizeTag("pt-rBR"))
-        assertEquals("pt-BR", LocaleHelper.normalizeTag("pt_BR"))
-
-        assertEquals("pt", LocaleHelper.normalizeTag("pt"))
-        assertEquals("pt", LocaleHelper.normalizeTag("pt-PT"))
-        assertEquals("pt", LocaleHelper.normalizeTag("pt_PT"))
-
-        assertEquals("zh-CN", LocaleHelper.normalizeTag("zh-CN"))
-        assertEquals("zh-CN", LocaleHelper.normalizeTag("zh-Hans"))
-        assertEquals("zh-CN", LocaleHelper.normalizeTag("zh-rCN"))
-        assertEquals("zh-CN", LocaleHelper.normalizeTag("zh_CN"))
-
-        assertEquals("gu", LocaleHelper.normalizeTag("gu"))
-        assertEquals("gu", LocaleHelper.normalizeTag("gu-IN"))
-
-        assertEquals("hi", LocaleHelper.normalizeTag("hi"))
-        assertEquals("ta", LocaleHelper.normalizeTag("ta"))
-        assertEquals("te", LocaleHelper.normalizeTag("te"))
-        assertEquals("kn", LocaleHelper.normalizeTag("kn"))
-        assertEquals("bn", LocaleHelper.normalizeTag("bn"))
-        assertEquals("es", LocaleHelper.normalizeTag("es"))
-        assertEquals("de", LocaleHelper.normalizeTag("de"))
-        assertEquals("fr", LocaleHelper.normalizeTag("fr"))
         assertEquals("ar", LocaleHelper.normalizeTag("ar"))
         assertEquals("en", LocaleHelper.normalizeTag("en"))
         assertEquals("", LocaleHelper.normalizeTag(""))
@@ -156,12 +65,10 @@ class AppLanguageSelectorTest {
         assertEquals("", LocaleHelper.getActiveLanguageTag(fakeContext))
         assertEquals(LocaleHelper.systemDefaultLanguage, LocaleHelper.getActiveLanguage(fakeContext))
 
-        // Set Gujarati
-        LocaleHelper.setAppLanguage(fakeContext, "gu")
-        assertEquals("gu", LocaleHelper.getActiveLanguageTag(fakeContext))
-        val activeLang = LocaleHelper.getActiveLanguage(fakeContext)
-        assertEquals("gu", activeLang.code)
-        assertEquals("Gujarati", activeLang.englishName)
+        // Set English
+        LocaleHelper.setAppLanguage(fakeContext, "en")
+        assertEquals("en", LocaleHelper.getActiveLanguageTag(fakeContext))
+        assertEquals("English", LocaleHelper.getActiveLanguage(fakeContext).englishName)
 
         // Set Arabic
         LocaleHelper.setAppLanguage(fakeContext, "ar")
@@ -185,18 +92,6 @@ class AppLanguageSelectorTest {
         val expectedQualifiers = listOf(
             "values", // default (en)
             "values-ar",
-            "values-bn",
-            "values-de",
-            "values-es",
-            "values-fr",
-            "values-gu",
-            "values-hi",
-            "values-kn",
-            "values-pt",
-            "values-pt-rBR",
-            "values-ta",
-            "values-te",
-            "values-zh-rCN",
         )
 
         for (q in expectedQualifiers) {
@@ -219,7 +114,7 @@ class AppLanguageSelectorTest {
             declaredLocales.add(element.getAttribute("android:name"))
         }
 
-        val requiredLocaleNames = listOf("en", "gu", "hi", "ta", "te", "kn", "bn", "es", "pt", "pt-BR", "zh-CN", "de", "fr", "ar")
+        val requiredLocaleNames = listOf("en", "ar")
         for (req in requiredLocaleNames) {
             assertTrue("locales_config.xml must declare $req", declaredLocales.contains(req))
         }
@@ -270,15 +165,6 @@ class AppLanguageSelectorTest {
 
     @Test
     fun testLongLanguageLabelsLayoutConstraintsAndAlignment() {
-        // Verify long labels exist and exceed typical short label lengths
-        val zh = LocaleHelper.sortedLanguages.first { it.code == "zh-CN" }
-        val ptBr = LocaleHelper.sortedLanguages.first { it.code == "pt-BR" }
-        val ptPt = LocaleHelper.sortedLanguages.first { it.code == "pt" }
-
-        assertTrue("Simplified Chinese label must be formatted with English name", zh.displayLabel.contains("Chinese (Simplified)"))
-        assertTrue("Portuguese (Brazil) label must be formatted with English name", ptBr.displayLabel.contains("Portuguese (Brazil)"))
-        assertTrue("Portuguese (Portugal) label must be formatted with English name", ptPt.displayLabel.contains("Portuguese (Portugal)"))
-
         // Verify layout implementation in SettingsAppearanceSection.kt prevents long labels from pushing radio buttons
         val appearanceFile = File("src/main/java/com/mvrk/vrka/settings/SettingsAppearanceSection.kt").takeIf { it.exists() }
             ?: File("app/src/main/java/com/mvrk/vrka/settings/SettingsAppearanceSection.kt").takeIf { it.exists() }
