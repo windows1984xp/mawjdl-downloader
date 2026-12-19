@@ -208,7 +208,7 @@ class SizeEstimator(
     }
 
     companion object {
-        const val DEFAULT_TIMEOUT_MS = 25_000L
+        const val DEFAULT_TIMEOUT_MS = 120_000L
         private const val MAX_STDERR_LINES = 8
         private const val MAX_STDERR_CHARS = 800
     }
