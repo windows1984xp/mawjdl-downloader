@@ -172,21 +172,10 @@ internal fun ShareConfigSheet(
             )
         }
         val all = if (type == ShareMediaType.AUDIO) audioRows + videoRows else videoRows + audioRows
-        suspend fun fetch(key: String, request: DownloadRequest) {
-            val result = runCatching { onEstimateSize(request, false) }
-                .getOrElse { SizeEstimate.unavailable("error") }
-            if (result.isAvailable) {
-                rowEstimates = rowEstimates + (key to result)
-            }
-            finishedRows = finishedRows + key
-        }
-        // Start immediately. Every row joins the same single lookup, so they all launch
-        // together and fill in as soon as it returns.
-        coroutineScope {
-            all.forEach { (key, request) ->
-                launch { fetch(key, request) }
-            }
-        }
+        // No size lookups here. Each row used to start its own yt-dlp process (about a dozen
+        // at once), which swamped the phone and starved the real download. Sizes are not
+        // needed to download, so every row is simply marked as done.
+        finishedRows = all.map { it.first }.toSet()
     }
 
     val selectedKey = if (type == ShareMediaType.AUDIO) audioFormat.name else quality.name

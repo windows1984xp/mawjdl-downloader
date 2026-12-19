@@ -192,8 +192,15 @@ private fun VideoHeader(
     onLoadMetadata: suspend (DownloadRequest) -> MetadataSnapshot?,
 ) {
     val metadata by produceState<MetadataSnapshot?>(null, link.id) {
-        val request = ShareRequestBuilder.build(link.url, ShareSheetPreferences(), ShareMediaType.VIDEO)
-        value = runCatching { onLoadMetadata(request) }.getOrNull()
+        val quick = youTubeQuickPreview(link.url)
+        if (quick != null) {
+            // YouTube: a plain web request gives the picture and title in a moment, with no
+            // yt-dlp process competing with the real download.
+            value = quick
+        } else {
+            val request = ShareRequestBuilder.build(link.url, ShareSheetPreferences(), ShareMediaType.VIDEO)
+            value = runCatching { onLoadMetadata(request) }.getOrNull()
+        }
     }
     val thumbnailUrl = metadata?.thumbnailUrl.orEmpty()
     val bitmap by produceState<Bitmap?>(null, thumbnailUrl) {
@@ -262,4 +269,27 @@ private suspend fun loadThumbnail(url: String): Bitmap? = withContext(Dispatcher
             connection.disconnect()
         }
     }.getOrNull()
+}
+
+private val YOUTUBE_ID = Regex("""(?:youtu\.be/|youtube\.com/(?:watch\?(?:.*&)?v=|shorts/|embed/|live/)|music\.youtube\.com/watch\?(?:.*&)?v=)([A-Za-z0-9_-]{11})""")
+
+/** Picture and title for a YouTube link without starting yt-dlp, or null for any other link. */
+private suspend fun youTubeQuickPreview(url: String): MetadataSnapshot? {
+    val id = YOUTUBE_ID.find(url)?.groupValues?.get(1) ?: return null
+    val title = withContext(Dispatchers.IO) {
+        runCatching {
+            val endpoint = "https://www.youtube.com/oembed?format=json&url=" +
+                java.net.URLEncoder.encode("https://www.youtube.com/watch?v=$id", "UTF-8")
+            val connection = (URL(endpoint).openConnection() as HttpURLConnection).apply {
+                connectTimeout = 8_000
+                readTimeout = 8_000
+            }
+            try {
+                org.json.JSONObject(connection.inputStream.bufferedReader().readText()).optString("title")
+            } finally {
+                connection.disconnect()
+            }
+        }.getOrDefault("")
+    }
+    return MetadataSnapshot(title = title.trim().take(200), thumbnailUrl = "https://i.ytimg.com/vi/$id/hqdefault.jpg")
 }
