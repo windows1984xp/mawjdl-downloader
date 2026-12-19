@@ -1,0 +1,44 @@
+name: yt-dlp probe
+
+# Runs the bundled yt-dlp on a YouTube link with a few settings and saves how long each
+# took and what it said, to the build-log branch. Diagnosis only; nothing is shipped.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the probes
+        run: |
+          URL="https://www.youtube.com/watch?v=jeggff2ULU0"
+          Y=app/src/main/res/raw/ytdlp
+          cp "$Y" /tmp/yt-dlp.zip
+          {
+            echo "bundled version: $(python3 /tmp/yt-dlp.zip --version)"
+            run() {
+              echo; echo "=== $1 ==="; shift
+              START=$(date +%s)
+              timeout 150 python3 /tmp/yt-dlp.zip --ignore-config --no-update --no-playlist -J "$@" "$URL" > /tmp/out.json 2> /tmp/err.txt
+              echo "exit: $?  seconds: $(( $(date +%s) - START ))  json bytes: $(wc -c < /tmp/out.json)"
+              tail -n 8 /tmp/err.txt | cut -c1-300
+            }
+            run "default, node as JS runtime" --js-runtimes node
+            run "default, no JS runtime"
+            run "android_vr client" --extractor-args "youtube:player_client=android_vr"
+            run "android,web clients" --extractor-args "youtube:player_client=android,web" --js-runtimes node
+            run "tv client" --extractor-args "youtube:player_client=tv" --js-runtimes node
+          } > /tmp/probe.txt 2>&1 || true
+          cat /tmp/probe.txt
+          REMOTE="$(git remote get-url origin)"
+          AUTHHDR="$(git config --get http.https://github.com/.extraheader || true)"
+          D="$(mktemp -d)"; cp /tmp/probe.txt "$D/probe-result.txt"
+          (cd "$D" && git init -q && git config user.name build-bot && git config user.email build-bot@users.noreply.github.com \
+            && git add -A && git commit -q -m "yt-dlp probe" \
+            && { [ -n "$AUTHHDR" ] && git config http.https://github.com/.extraheader "$AUTHHDR"; true; } \
+            && git push -f "$REMOTE" HEAD:refs/heads/probe-log) || true
