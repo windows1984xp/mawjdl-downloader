@@ -1,0 +1,58 @@
+name: Update bundled yt-dlp
+
+# Fetches the newest official yt-dlp release, checks its SHA-256 against the
+# published checksum list, swaps it into the app and pushes it to the branch
+# "ytdlp-update" so the normal test build runs on it before anything ships.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download and verify the latest yt-dlp
+        run: |
+          set -euo pipefail
+          TAG="$(curl -fsSL https://api.github.com/repos/yt-dlp/yt-dlp/releases/latest | python3 -c 'import json,sys; print(json.load(sys.stdin)["tag_name"])')"
+          echo "Latest yt-dlp: $TAG"
+          BASE="https://github.com/yt-dlp/yt-dlp/releases/download/$TAG"
+          curl -fsSL -o /tmp/yt-dlp "$BASE/yt-dlp"
+          curl -fsSL -o /tmp/SUMS "$BASE/SHA2-256SUMS"
+          EXPECTED="$(grep -E ' \*?yt-dlp$' /tmp/SUMS | awk '{print $1}')"
+          ACTUAL="$(sha256sum /tmp/yt-dlp | awk '{print $1}')"
+          [ -n "$EXPECTED" ] && [ "$EXPECTED" = "$ACTUAL" ] || { echo "Checksum mismatch"; exit 1; }
+          python3 - <<'PY'
+          import zipfile
+          z = zipfile.ZipFile("/tmp/yt-dlp")
+          ns = {}
+          exec(z.read("yt_dlp/version.py").decode(), ns)
+          print("Version inside file:", ns["__version__"])
+          open("/tmp/ytdlp_version", "w").write(ns["__version__"])
+          PY
+          VERSION="$(cat /tmp/ytdlp_version)"
+          OLD="$(python3 - <<'PY'
+          import re
+          t = open("app/src/test/java/com/mvrk/vrka/InstalledComponentVersionReaderTest.kt").read()
+          print(re.search(r'assertEquals\("([0-9.]+)"', t).group(1))
+          PY
+          )"
+          echo "Old: $OLD  New: $VERSION"
+          cp /tmp/yt-dlp app/src/main/res/raw/ytdlp
+          grep -rl "$OLD" app/src/test THIRD_PARTY_NOTICES.md | xargs sed -i "s/$OLD/$VERSION/g"
+          echo "$VERSION" > /tmp/ytdlp_new
+
+      - name: Push to the ytdlp-update branch
+        run: |
+          set -euo pipefail
+          VERSION="$(cat /tmp/ytdlp_new)"
+          git config user.name build-bot
+          git config user.email build-bot@users.noreply.github.com
+          git checkout -b ytdlp-update
+          git add -A
+          git commit -m "Bundle yt-dlp $VERSION" || { echo "Already up to date"; exit 0; }
+          git push -f origin ytdlp-update
