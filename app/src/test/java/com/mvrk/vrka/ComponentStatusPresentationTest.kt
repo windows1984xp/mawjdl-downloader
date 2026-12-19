@@ -50,13 +50,13 @@ class ComponentStatusPresentationTest {
         val checked = ComponentStatus(
             id = ComponentUpdateManager.ID_YTDLP,
             name = "yt-dlp",
-            installedVersion = "2026.08.19",
-            latestVersion = "2026.08.19",
+            installedVersion = "2026.12.12",
+            latestVersion = "2026.12.12",
             checkState = ComponentCheckState.UP_TO_DATE,
-            message = "Up to date (2026.08.19)",
+            message = "Up to date (2026.12.12)",
         )
 
-        assertEquals("Up to date (2026.08.19)", checked.message)
+        assertEquals("Up to date (2026.12.12)", checked.message)
         assertEquals("Ready", ComponentStatusPresentation.from(checked).label)
     }
 }

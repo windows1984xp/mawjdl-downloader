@@ -140,7 +140,7 @@ class StorageCrashAndMigrationFixtureTest {
                     'v514-job-1', ?, 'DONE', 'Legacy v5.1.4 Clip', 'Saved to Downloads/VRKA',
                     100.0, '', NULL, 2048, 2048, 'EXACT', 2048, 1, NULL, NULL, NULL, 2048,
                     1000, 2000, '["content://media/external/downloads/55"]', '', 1, '1080p',
-                    'yt-dlp', '2026.08.19', 'NONE', 1, 'v514-job-1:attempt:1', '', 0, 2000, 1, 1
+                    'yt-dlp', '2026.12.12', 'NONE', 1, 'v514-job-1:attempt:1', '', 0, 2000, 1, 1
                 )
                 """.trimIndent(),
                 arrayOf(reqJson),

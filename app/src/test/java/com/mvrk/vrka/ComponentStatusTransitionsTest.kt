@@ -7,7 +7,7 @@ import org.junit.Test
 
 class ComponentStatusTransitionsTest {
     private val components = listOf(
-        Triple(ComponentUpdateManager.ID_YTDLP, "yt-dlp", "2026.08.19"),
+        Triple(ComponentUpdateManager.ID_YTDLP, "yt-dlp", "2026.12.12"),
         Triple(ComponentUpdateManager.ID_UBLOCK, "uBlock Origin", "1.74.0"),
     )
 
@@ -63,8 +63,8 @@ class ComponentStatusTransitionsTest {
             ComponentStatusTransitions.INSTALLED_VERSION_UNAVAILABLE,
         )
 
-        val refreshed = ComponentStatusTransitions.installedVersionResolved(failed, "2026.08.19")
-        assertEquals("2026.08.19", refreshed.installedVersion)
+        val refreshed = ComponentStatusTransitions.installedVersionResolved(failed, "2026.12.12")
+        assertEquals("2026.12.12", refreshed.installedVersion)
         assertEquals(ComponentCheckState.CHECK_IDLE, refreshed.checkState)
         assertEquals("", refreshed.message)
         assertEquals(null, refreshed.error)
@@ -100,16 +100,16 @@ class ComponentStatusTransitionsTest {
     @Test
     fun test01_versionIsAvailableAfterInitialization() {
         val initial = ComponentStatus(id = ComponentUpdateManager.ID_YTDLP, name = "yt-dlp", installedVersion = "")
-        val resolved = ComponentStatusTransitions.installedVersionResolved(initial, "2026.08.19")
-        assertEquals("2026.08.19", resolved.installedVersion)
+        val resolved = ComponentStatusTransitions.installedVersionResolved(initial, "2026.12.12")
+        assertEquals("2026.12.12", resolved.installedVersion)
     }
 
     @Test
     fun test02_versionResolvesBeforeNetworkUpdate() {
         val initial = ComponentStatus(id = ComponentUpdateManager.ID_YTDLP, name = "yt-dlp", installedVersion = "")
-        val resolved = ComponentStatusTransitions.installedVersionResolved(initial, "2026.08.19")
+        val resolved = ComponentStatusTransitions.installedVersionResolved(initial, "2026.12.12")
         val checking = ComponentStatusTransitions.beginCheck(resolved)
-        assertEquals("2026.08.19", checking.installedVersion)
+        assertEquals("2026.12.12", checking.installedVersion)
         assertEquals(ComponentCheckState.CHECKING, checking.checkState)
     }
 
@@ -118,11 +118,11 @@ class ComponentStatusTransitionsTest {
         val checking = ComponentStatus(
             id = ComponentUpdateManager.ID_YTDLP,
             name = "yt-dlp",
-            installedVersion = "2026.08.19",
+            installedVersion = "2026.12.12",
             checkState = ComponentCheckState.CHECKING,
         )
         val failed = ComponentStatusTransitions.checkFailed(checking, "Network timeout")
-        assertEquals("2026.08.19", failed.installedVersion)
+        assertEquals("2026.12.12", failed.installedVersion)
         assertEquals(ComponentCheckState.CHECK_FAILED, failed.checkState)
         assertEquals("Network timeout", failed.error)
         assertFalse("Failure must not report Up to date", failed.checkState == ComponentCheckState.UP_TO_DATE)
@@ -133,12 +133,12 @@ class ComponentStatusTransitionsTest {
         val checking = ComponentStatus(
             id = ComponentUpdateManager.ID_YTDLP,
             name = "yt-dlp",
-            installedVersion = "2026.08.19",
+            installedVersion = "2026.12.12",
             checkState = ComponentCheckState.CHECKING,
         )
         val available = ComponentStatusTransitions.checkSucceeded(checking, "2026.09.01")
         assertEquals(ComponentCheckState.UPDATE_AVAILABLE, available.checkState)
-        assertEquals("2026.08.19", available.installedVersion)
+        assertEquals("2026.12.12", available.installedVersion)
         assertEquals("2026.09.01", available.latestVersion)
         assertEquals("Update available: 2026.09.01", available.message)
     }
@@ -148,14 +148,14 @@ class ComponentStatusTransitionsTest {
         val checking = ComponentStatus(
             id = ComponentUpdateManager.ID_YTDLP,
             name = "yt-dlp",
-            installedVersion = "2026.08.19",
+            installedVersion = "2026.12.12",
             checkState = ComponentCheckState.CHECKING,
         )
-        val upToDate = ComponentStatusTransitions.checkSucceeded(checking, "2026.08.19")
+        val upToDate = ComponentStatusTransitions.checkSucceeded(checking, "2026.12.12")
         assertEquals(ComponentCheckState.UP_TO_DATE, upToDate.checkState)
-        assertEquals("2026.08.19", upToDate.installedVersion)
-        assertEquals("2026.08.19", upToDate.latestVersion)
-        assertEquals("Up to date (2026.08.19)", upToDate.message)
+        assertEquals("2026.12.12", upToDate.installedVersion)
+        assertEquals("2026.12.12", upToDate.latestVersion)
+        assertEquals("Up to date (2026.12.12)", upToDate.message)
     }
 
     @Test
@@ -163,7 +163,7 @@ class ComponentStatusTransitionsTest {
         val updating = ComponentStatus(
             id = ComponentUpdateManager.ID_YTDLP,
             name = "yt-dlp",
-            installedVersion = "2026.08.19",
+            installedVersion = "2026.12.12",
             updateState = ComponentUpdateState.INSTALLING,
         )
         val updated = ComponentStatusTransitions.updateSucceeded(updating, "2026.09.01")
@@ -179,7 +179,7 @@ class ComponentStatusTransitionsTest {
         val updating = ComponentStatus(
             id = ComponentUpdateManager.ID_YTDLP,
             name = "yt-dlp",
-            installedVersion = "2026.08.19",
+            installedVersion = "2026.12.12",
             updateState = ComponentUpdateState.INSTALLING,
         )
         val failed = updating.copy(
@@ -187,7 +187,7 @@ class ComponentStatusTransitionsTest {
             error = "Checksum mismatch",
             message = "Update failed: Checksum mismatch",
         )
-        assertEquals("2026.08.19", failed.installedVersion)
+        assertEquals("2026.12.12", failed.installedVersion)
         assertEquals(ComponentUpdateState.UPDATE_FAILED, failed.updateState)
         assertEquals("Checksum mismatch", failed.error)
     }
@@ -197,12 +197,12 @@ class ComponentStatusTransitionsTest {
         val failed = ComponentStatus(
             id = ComponentUpdateManager.ID_YTDLP,
             name = "yt-dlp",
-            installedVersion = "2026.08.19",
+            installedVersion = "2026.12.12",
             checkState = ComponentCheckState.CHECK_FAILED,
             error = "Network timeout",
         )
         val retrying = ComponentStatusTransitions.beginCheck(failed)
-        assertEquals("2026.08.19", retrying.installedVersion)
+        assertEquals("2026.12.12", retrying.installedVersion)
         assertEquals(ComponentCheckState.CHECKING, retrying.checkState)
         assertEquals(null, retrying.error)
     }

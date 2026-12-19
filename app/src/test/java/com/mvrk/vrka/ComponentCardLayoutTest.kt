@@ -72,7 +72,7 @@ class ComponentCardLayoutTest {
     ) = ComponentStatus(
         id = ComponentUpdateManager.ID_YTDLP,
         name = "yt-dlp",
-        installedVersion = "2026.08.19",
+        installedVersion = "2026.12.12",
         checkState = checkState,
         updateState = updateState,
     )

@@ -262,7 +262,7 @@ class MetadataRepositoryTest {
 
     private companion object {
         const val URL = "https://example.test/watch"
-        const val VERSION = "2026.08.19"
+        const val VERSION = "2026.12.12"
 
         val DOCUMENT = """
             {

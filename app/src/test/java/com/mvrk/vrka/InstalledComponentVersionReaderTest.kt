@@ -16,11 +16,11 @@ class InstalledComponentVersionReaderTest {
         try {
             ZipOutputStream(FileOutputStream(zipApp)).use { zip ->
                 zip.putNextEntry(ZipEntry("yt_dlp/version.py"))
-                zip.write("__version__ = '2026.08.19'\n".toByteArray())
+                zip.write("__version__ = '2026.12.12'\n".toByteArray())
                 zip.closeEntry()
             }
 
-            assertEquals("2026.08.19", InstalledComponentVersionReader.readYtDlpVersion(zipApp))
+            assertEquals("2026.12.12", InstalledComponentVersionReader.readYtDlpVersion(zipApp))
         } finally {
             zipApp.delete()
         }
@@ -29,8 +29,8 @@ class InstalledComponentVersionReaderTest {
     @Test
     fun parsesTheVersionAssignmentWithoutHardCodingTheReleaseValue() {
         assertEquals(
-            "2026.08.19",
-            InstalledComponentVersionReader.parseYtDlpVersion("# generated metadata\n__version__ = \"2026.08.19\"\n"),
+            "2026.12.12",
+            InstalledComponentVersionReader.parseYtDlpVersion("# generated metadata\n__version__ = \"2026.12.12\"\n"),
         )
         assertNull(InstalledComponentVersionReader.parseYtDlpVersion("__version__ = None\n"))
     }
@@ -60,7 +60,7 @@ class InstalledComponentVersionReaderTest {
         try {
             ZipOutputStream(FileOutputStream(archive)).use { zip ->
                 zip.putNextEntry(ZipEntry("yt_dlp/version.py"))
-                zip.write("__version__ = '2026.08.19'\n".toByteArray())
+                zip.write("__version__ = '2026.12.12'\n".toByteArray())
                 zip.closeEntry()
             }
             prefixed.outputStream().use { out ->
@@ -68,9 +68,9 @@ class InstalledComponentVersionReaderTest {
                 archive.inputStream().use { it.copyTo(out) }
             }
             prefixed.inputStream().use { stream ->
-                assertEquals("2026.08.19", InstalledComponentVersionReader.readYtDlpVersion(stream))
+                assertEquals("2026.12.12", InstalledComponentVersionReader.readYtDlpVersion(stream))
             }
-            assertEquals("2026.08.19", InstalledComponentVersionReader.readYtDlpVersion(prefixed))
+            assertEquals("2026.12.12", InstalledComponentVersionReader.readYtDlpVersion(prefixed))
         } finally {
             archive.delete()
             prefixed.delete()

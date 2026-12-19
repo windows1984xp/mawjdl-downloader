@@ -8,8 +8,8 @@ class ComponentVersionPriorityTest {
 
     @Test
     fun sanitizeStripsTheToolPrefixAndRejectsPlaceholders() {
-        assertEquals("2026.08.19", ComponentVersionPriority.sanitize("yt-dlp 2026.08.19"))
-        assertEquals("2026.08.19", ComponentVersionPriority.sanitize("  2026.08.19  "))
+        assertEquals("2026.12.12", ComponentVersionPriority.sanitize("yt-dlp 2026.12.12"))
+        assertEquals("2026.12.12", ComponentVersionPriority.sanitize("  2026.12.12  "))
         assertEquals("1.64.2", ComponentVersionPriority.sanitize("1.64.2"))
         assertNull(ComponentVersionPriority.sanitize(null))
         assertNull(ComponentVersionPriority.sanitize(""))
@@ -21,12 +21,12 @@ class ComponentVersionPriorityTest {
     @Test
     fun resolveReturnsTheFirstReadableArtifactVersion() {
         assertEquals(
-            "2026.08.19",
+            "2026.12.12",
             ComponentVersionPriority.resolve(
                 { "Unknown" },
                 { "  " },
                 { null },
-                { "2026.08.19" },
+                { "2026.12.12" },
                 { "2026.06.30" },
             ),
         )
@@ -38,12 +38,12 @@ class ComponentVersionPriorityTest {
         var probeRuns = 0
 
         val resolved = ComponentVersionPriority.resolve(
-            { "2026.08.19" },
-            { bundledReads++; "2026.08.19" },
-            { probeRuns++; "2026.08.19" },
+            { "2026.12.12" },
+            { bundledReads++; "2026.12.12" },
+            { probeRuns++; "2026.12.12" },
         )
 
-        assertEquals("2026.08.19", resolved)
+        assertEquals("2026.12.12", resolved)
         assertEquals("A readable installed artifact must short-circuit later sources", 0, bundledReads)
         assertEquals(0, probeRuns)
     }
@@ -51,10 +51,10 @@ class ComponentVersionPriorityTest {
     @Test
     fun resolveContinuesPastSourcesThatThrow() {
         assertEquals(
-            "2026.08.19",
+            "2026.12.12",
             ComponentVersionPriority.resolve(
                 { throw IllegalStateException("artifact unreadable") },
-                { "2026.08.19" },
+                { "2026.12.12" },
             ),
         )
     }

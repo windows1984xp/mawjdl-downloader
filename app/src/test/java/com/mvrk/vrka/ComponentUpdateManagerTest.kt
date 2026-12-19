@@ -10,10 +10,10 @@ class ComponentUpdateManagerTest {
     @Test
     fun dateBasedVersionComparisons() {
         // Newer release
-        assertTrue(ComponentUpdateManager.isNewerVersion("2026.08.19", "2026.06.30"))
-        assertTrue(ComponentUpdateManager.isNewerVersion("v2026.08.19", "2026.06.30"))
-        assertTrue(ComponentUpdateManager.isNewerVersion("2026.08.19", "yt-dlp 2026.06.30"))
-        assertTrue(ComponentUpdateManager.isNewerVersion("2026.08.19.1", "2026.08.19"))
+        assertTrue(ComponentUpdateManager.isNewerVersion("2026.12.12", "2026.06.30"))
+        assertTrue(ComponentUpdateManager.isNewerVersion("v2026.12.12", "2026.06.30"))
+        assertTrue(ComponentUpdateManager.isNewerVersion("2026.12.12", "yt-dlp 2026.06.30"))
+        assertTrue(ComponentUpdateManager.isNewerVersion("2026.12.12.1", "2026.12.12"))
 
         // Equal release
         assertFalse(ComponentUpdateManager.isNewerVersion("2026.06.30", "2026.06.30"))
@@ -29,11 +29,11 @@ class ComponentUpdateManagerTest {
     fun nightlyVersionNormalizationAndParity() {
         // Various release tag and banner formats
         val stableFormats = listOf(
-            "v2026.08.19",
-            "2026.08.19",
-            "yt-dlp 2026.08.19",
+            "v2026.12.12",
+            "2026.12.12",
+            "yt-dlp 2026.12.12",
         )
-        // All forms of 2026.08.19 must extract the exact same numbers and compare equal
+        // All forms of 2026.12.12 must extract the exact same numbers and compare equal
         for (f1 in stableFormats) {
             for (f2 in stableFormats) {
                 assertFalse("Comparing $f1 vs $f2 should not report update", ComponentUpdateManager.isNewerVersion(f1, f2))
@@ -76,13 +76,13 @@ class ComponentUpdateManagerTest {
         )
 
         // Strict ordering
-        assertTrue(ComponentUpdateManager.isNewerVersion("v2026.08.30.232658", "v2026.08.19"))
-        assertTrue(ComponentUpdateManager.isNewerVersion("yt-dlp nightly 2026.08.30.232658", "yt-dlp 2026.08.19"))
-        assertFalse(ComponentUpdateManager.isNewerVersion("2026.08.19", "yt-dlp nightly 2026.08.30.232658"))
+        assertTrue(ComponentUpdateManager.isNewerVersion("v2026.08.30.232658", "v2026.12.12"))
+        assertTrue(ComponentUpdateManager.isNewerVersion("yt-dlp nightly 2026.08.30.232658", "yt-dlp 2026.12.12"))
+        assertFalse(ComponentUpdateManager.isNewerVersion("2026.12.12", "yt-dlp nightly 2026.08.30.232658"))
 
         // Prefix cleaning
-        assertEquals("2026.08.19", ComponentUpdateManager.cleanVersionString("v2026.08.19"))
-        assertEquals("2026.08.19", ComponentUpdateManager.cleanVersionString("yt-dlp 2026.08.19"))
+        assertEquals("2026.12.12", ComponentUpdateManager.cleanVersionString("v2026.12.12"))
+        assertEquals("2026.12.12", ComponentUpdateManager.cleanVersionString("yt-dlp 2026.12.12"))
         assertEquals("2026.08.30.232658", ComponentUpdateManager.cleanVersionString("yt-dlp nightly 2026.08.30.232658"))
         assertEquals("2026.08.30.232658", ComponentUpdateManager.cleanVersionString("nightly 2026.08.30.232658"))
     }
@@ -362,7 +362,7 @@ class ComponentUpdateManagerTest {
             ComponentUpdateManager.ID_YTDLP to ComponentStatus(
                 id = ComponentUpdateManager.ID_YTDLP,
                 name = "yt-dlp Engine",
-                installedVersion = "2026.08.19",
+                installedVersion = "2026.12.12",
                 updateState = ComponentUpdateState.UPDATE_FAILED,
                 error = "Network timeout on yt-dlp",
             ),
@@ -388,7 +388,7 @@ class ComponentUpdateManagerTest {
             ComponentUpdateManager.ID_YTDLP to ComponentStatus(
                 id = ComponentUpdateManager.ID_YTDLP,
                 name = "yt-dlp Engine",
-                installedVersion = "2026.08.19",
+                installedVersion = "2026.12.12",
                 checkState = ComponentCheckState.UP_TO_DATE,
                 updateState = ComponentUpdateState.UPDATE_IDLE,
             ),
@@ -451,13 +451,13 @@ class ComponentUpdateManagerTest {
         val item = ComponentUpdateItem(
             id = ComponentUpdateManager.ID_YTDLP,
             name = "yt-dlp Engine",
-            currentVersion = "2026.08.19",
+            currentVersion = "2026.12.12",
             targetVersion = "2026.08.30",
         )
         val dialogData = StartupUpdateDialogData(listOf(item))
         assertEquals(1, dialogData.updates.size)
         assertEquals("yt-dlp Engine", dialogData.updates[0].name)
-        assertEquals("2026.08.19", dialogData.updates[0].currentVersion)
+        assertEquals("2026.12.12", dialogData.updates[0].currentVersion)
         assertEquals("2026.08.30", dialogData.updates[0].targetVersion)
     }
 
