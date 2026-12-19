@@ -32,6 +32,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -339,7 +340,8 @@ internal fun ShareConfigSheet(
 
     if (embedded) {
         Box(modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars)) {
-            sheetBody(Modifier.fillMaxSize())
+            // Leave room for the floating bottom menu so the Download button stays visible.
+            sheetBody(Modifier.fillMaxSize().navigationBarsPadding().padding(bottom = 88.dp))
         }
         return
     }
