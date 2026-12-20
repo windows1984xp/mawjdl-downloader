@@ -155,6 +155,7 @@ internal fun ShareConfigSheet(
     // selected row describes exactly the request that will be enqueued. A row whose size
     // is unknown simply shows no size.
     var rowEstimates by remember(link.id) { mutableStateOf<Map<String, SizeEstimate>>(emptyMap()) }
+    var lookupNote by remember(link.id) { mutableStateOf("") }
     var finishedRows by remember(link.id) { mutableStateOf<Set<String>>(emptySet()) }
     LaunchedEffect(link.id) {
         val audioRows = SHEET_AUDIO.map { format ->
@@ -193,6 +194,8 @@ internal fun ShareConfigSheet(
                     }
                 }
                 rowEstimates = found
+            } else {
+                lookupNote = "Sizes unavailable: " + NewPipeLookup.lastError
             }
             finishedRows = everyRow
         }
@@ -252,6 +255,10 @@ internal fun ShareConfigSheet(
                                     )
                                 }
 
+                                if (lookupNote.isNotBlank()) {
+                                    Spacer(Modifier.height(6.dp))
+                                    Text(lookupNote, style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp), color = VrkaTokens.TextTertiary)
+                                }
                                 Spacer(Modifier.height(14.dp))
                                 ShareSectionLabel(stringResource(R.string.section_music))
                                 SHEET_AUDIO.forEach { item ->

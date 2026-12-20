@@ -61,6 +61,10 @@ object NewPipeLookup {
     @Volatile
     private var initialized = false
 
+    /** Short reason of the last failed lookup, shown in the sheet so problems can be diagnosed. */
+    @Volatile
+    var lastError: String = ""
+
     private val downloader = object : Downloader() {
         override fun execute(request: Request): Response {
             val builder = HttpRequest.Builder().url(request.url())
@@ -105,8 +109,13 @@ object NewPipeLookup {
         val existing = inFlight.putIfAbsent(url, mine)
         if (existing != null) return existing.await()
         val result = withTimeoutOrNull(40_000L) {
-            withContext(Dispatchers.IO) { runCatching { fetch(url) }.getOrNull() }
+            withContext(Dispatchers.IO) {
+                runCatching { fetch(url) }
+                    .onFailure { lastError = (it::class.java.simpleName + ": " + (it.message ?: "")).take(160) }
+                    .getOrNull()
+            }
         }
+        if (result == null && lastError.isBlank()) lastError = "timeout"
         mine.complete(result)
         // A failure is not remembered, so the next screen can try again.
         if (result == null) inFlight.remove(url)
@@ -116,6 +125,7 @@ object NewPipeLookup {
     private fun fetch(url: String): YouTubeInfo {
         ensureInit()
         val info = StreamInfo.getInfo(url)
+        if (info.videoOnlyStreams.isEmpty() && info.audioStreams.isEmpty()) error("no streams returned")
         val videoByHeight = HashMap<Int, Long>()
         for (stream in info.videoOnlyStreams) {
             val size = stream.itagItem?.contentLength ?: -1L
@@ -135,6 +145,9 @@ object NewPipeLookup {
             } else if (size > (opus ?: 0L)) {
                 opus = size
             }
+        }
+        if (videoByHeight.isEmpty() && m4a == null && opus == null) {
+            error("streams without size: " + info.videoOnlyStreams.size + " video, " + info.audioStreams.size + " audio")
         }
         return YouTubeInfo(
             title = info.name.orEmpty().trim().take(200),
