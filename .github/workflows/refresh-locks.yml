@@ -26,7 +26,7 @@ jobs:
           for v in v0.27.1 v0.27.0 v0.26.1 v0.25.2 v0.24.8; do
             echo "$v: $(curl -s -o /dev/null -w '%{http_code}' https://jitpack.io/com/github/TeamNewPipe/NewPipeExtractor/extractor/$v/extractor-$v.pom)"
           done
-          curl -s https://jitpack.io/api/builds/com.github.TeamNewPipe/NewPipeExtractor/v0.27.1 | head -c 600
+          curl -s https://jitpack.io/com/github/TeamNewPipe/NewPipeExtractor/v0.27.1/build.log | tail -25; curl -s https://jitpack.io/api/builds/com.github.TeamNewPipe/NewPipeExtractor | head -c 1500
       - name: Write locks
         run: |
           chmod +x gradlew
