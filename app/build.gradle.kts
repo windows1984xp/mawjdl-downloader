@@ -65,8 +65,8 @@ extensions.configure<ApplicationExtension> {
         targetSdk {
             version = release(36)
         }
-        versionCode = 10105
-        versionName = "1.1.5"
+        versionCode = 10200
+        versionName = "1.2.0"
         buildConfigField("String", "FFMPEG_VERSION", "\"$ffmpegVersion\"")
 
         ndk {

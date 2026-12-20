@@ -79,3 +79,10 @@ updates on `main`. External pull requests still run GitHub dependency review.
 - `tools/generate_sbom.py` generates a CycloneDX 1.5 JSON SBOM (`sbom.cdx.json`) deterministically
   from `app/gradle.lockfile` and `docs/native-binaries.json` without modifying `app/gradle.lockfile`
   or adding build-plugin dependencies; CI validates SBOM generation on every run.
+
+## JitPack exception (NewPipe Extractor only)
+
+The NewPipe Extractor library is published only on JitPack. `settings.gradle.kts` therefore
+allows `https://jitpack.io`, restricted by a content filter to the `com.github.TeamNewPipe`
+group. Nothing else may be resolved from it. The library and its dependencies are pinned in
+`app/gradle.lockfile` and checksummed in `gradle/verification-metadata.xml`.

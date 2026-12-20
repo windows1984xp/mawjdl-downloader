@@ -300,6 +300,7 @@ class SupplyChainPolicyTest {
             "services.addons.mozilla.org",
             "product-details.mozilla.org",
             "maven.mozilla.org",
+            "jitpack.io",
             "wiki.mozilla.org",
             "www.mozilla.org",
             "developer.mozilla.org",
