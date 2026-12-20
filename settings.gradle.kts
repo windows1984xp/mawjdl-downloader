@@ -21,6 +21,13 @@ dependencyResolutionManagement {
                 includeGroupByRegex("org\\.mozilla\\.geckoview(\\..*)?")
             }
         }
+        // Only NewPipe's own libraries may come from JitPack (needed for the NewPipe Extractor).
+        maven {
+            url = uri("https://jitpack.io")
+            content {
+                includeGroupByRegex("com\\.github\\.TeamNewPipe(\\..*)?")
+            }
+        }
     }
 }
 

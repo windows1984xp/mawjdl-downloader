@@ -175,7 +175,27 @@ internal fun ShareConfigSheet(
         // No size lookups here. Each row used to start its own yt-dlp process (about a dozen
         // at once), which swamped the phone and starved the real download. Sizes are not
         // needed to download, so every row is simply marked as done.
-        finishedRows = all.map { it.first }.toSet()
+        val everyRow = all.map { it.first }.toSet()
+        finishedRows = if (Regex("(youtu\\.be/|youtube\\.com/)").containsMatchIn(link.url)) emptySet() else everyRow
+        // YouTube only: one NewPipe lookup (no yt-dlp process) gives exact stream sizes.
+        if (Regex("(youtu\\.be/|youtube\\.com/)").containsMatchIn(link.url)) {
+            val info = NewPipeLookup.load(link.url)
+            if (info != null) {
+                val found = HashMap<String, SizeEstimate>()
+                for (item in SHEET_QUALITIES) {
+                    info.videoSize(item.height)?.let {
+                        found[item.name] = SizeEstimate(SizeEstimateKind.APPROXIMATE, bytes = it)
+                    }
+                }
+                for (format in SHEET_AUDIO) {
+                    info.audioSize(format)?.let {
+                        found[format.name] = SizeEstimate(SizeEstimateKind.APPROXIMATE, bytes = it)
+                    }
+                }
+                rowEstimates = found
+            }
+            finishedRows = everyRow
+        }
     }
 
     val selectedKey = if (type == ShareMediaType.AUDIO) audioFormat.name else quality.name
