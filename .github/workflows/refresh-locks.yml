@@ -1,0 +1,37 @@
+name: Refresh dependency locks
+
+# Run by hand after a dependency changes. Rewrites the lock file and the checksum list
+# (gradle/verification-metadata.xml) and pushes them to the same branch.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Install Android platform
+        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-37.2" "build-tools;36.0.0"
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
+      - name: Write locks
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon --console=plain --write-locks testDebugUnitTest lintDebug lintRelease compileReleaseKotlin compileDebugAndroidTestKotlin assembleDebug assembleDebugAndroidTest assembleDevRelease -x test || ./gradlew --no-daemon --console=plain --write-locks assembleDebug assembleDevRelease
+      - name: Write checksums
+        run: |
+          ./gradlew --no-daemon --console=plain --write-verification-metadata sha256 testDebugUnitTest lintDebug lintRelease compileReleaseKotlin compileDebugAndroidTestKotlin assembleDebug assembleDebugAndroidTest assembleDevRelease || ./gradlew --no-daemon --console=plain --write-verification-metadata sha256 assembleDebug assembleDevRelease
+      - name: Push result
+        run: |
+          git config user.name "build-bot"
+          git config user.email "build-bot@users.noreply.github.com"
+          git add app/gradle.lockfile gradle/verification-metadata.xml
+          git commit -m "Refresh dependency locks" || echo none
+          git push origin HEAD:${GITHUB_REF_NAME}
