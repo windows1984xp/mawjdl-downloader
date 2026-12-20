@@ -48,3 +48,8 @@
 -keep class * extends androidx.work.Worker {
     public <init>(android.content.Context, androidx.work.WorkerParameters);
 }
+
+# NewPipe Extractor (Rhino script engine) mentions desktop-only classes that Android does not have.
+-dontwarn java.beans.**
+-dontwarn javax.script.**
+-dontwarn org.mozilla.javascript.tools.**
