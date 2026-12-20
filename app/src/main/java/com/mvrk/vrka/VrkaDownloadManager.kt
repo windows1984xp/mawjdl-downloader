@@ -3594,6 +3594,13 @@ class VrkaDownloadManager internal constructor(
             attemptNumber = freshJob.attempt,
             batchId = publishedBatchId,
         )
+        if (committed && publishedBytes != null) {
+            // Teach the instant size guess what this quality really weighed.
+            runCatching {
+                val seconds = QuickSizeGuess.knownDuration(context, freshJob.request.url)
+                QuickSizeGuess.learn(context, seconds, QuickSizeGuess.key(freshJob.request), publishedBytes)
+            }
+        }
         if (!committed) {
             Log.w("VRKA", "Terminal persistence failed for ${freshJob.id}; journal and staging retained for recovery.")
             logStageTrace(

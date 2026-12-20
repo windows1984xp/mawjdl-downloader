@@ -60,7 +60,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.material3.CircularProgressIndicator
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.launch
 
 /**
@@ -177,12 +179,33 @@ internal fun ShareConfigSheet(
         // at once), which swamped the phone and starved the real download. Sizes are not
         // needed to download, so every row is simply marked as done.
         val everyRow = all.map { it.first }.toSet()
-        finishedRows = if (Regex("(youtu\\.be/|youtube\\.com/)").containsMatchIn(link.url)) emptySet() else everyRow
-        // YouTube only: one NewPipe lookup (no yt-dlp process) gives exact stream sizes.
+        finishedRows = everyRow
+        // YouTube only: instant guess from the video's length, then (if it works) exact sizes.
         if (Regex("(youtu\\.be/|youtube\\.com/)").containsMatchIn(link.url)) {
+            val ctx = context
+            var seconds = QuickSizeGuess.knownDuration(ctx, link.url)
+            if (seconds <= 0L) {
+                seconds = withContext(Dispatchers.IO) { QuickSizeGuess.fetchYouTubeDuration(link.url) }
+                QuickSizeGuess.rememberDuration(ctx, link.url, seconds)
+            }
+            if (seconds > 0L) {
+                val guessed = HashMap<String, SizeEstimate>()
+                for (item in SHEET_QUALITIES) {
+                    QuickSizeGuess.guess(ctx, seconds, QuickSizeGuess.key(item))?.let {
+                        guessed[item.name] = SizeEstimate(SizeEstimateKind.APPROXIMATE, bytes = it, diagnostic = "guess")
+                    }
+                }
+                for (format in SHEET_AUDIO) {
+                    QuickSizeGuess.guess(ctx, seconds, QuickSizeGuess.key(format))?.let {
+                        guessed[format.name] = SizeEstimate(SizeEstimateKind.APPROXIMATE, bytes = it, diagnostic = "guess")
+                    }
+                }
+                rowEstimates = guessed
+            }
+            finishedRows = everyRow
             val info = NewPipeLookup.load(link.url)
             if (info != null) {
-                val found = HashMap<String, SizeEstimate>()
+                val found = HashMap(rowEstimates)
                 for (item in SHEET_QUALITIES) {
                     info.videoSize(item.height)?.let {
                         found[item.name] = SizeEstimate(SizeEstimateKind.APPROXIMATE, bytes = it)
@@ -194,8 +217,6 @@ internal fun ShareConfigSheet(
                     }
                 }
                 rowEstimates = found
-            } else {
-                lookupNote = "Sizes unavailable: " + NewPipeLookup.lastError
             }
             finishedRows = everyRow
         }
