@@ -30,7 +30,7 @@ jobs:
       - name: Write locks
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon --console=plain --write-locks testDebugUnitTest lintDebug lintRelease compileReleaseKotlin compileDebugAndroidTestKotlin assembleDebug assembleDebugAndroidTest assembleDevRelease -x test || ./gradlew --no-daemon --console=plain --write-locks assembleDebug assembleDevRelease
+          ./gradlew --no-daemon --console=plain --write-locks --dependency-verification=off testDebugUnitTest lintDebug lintRelease compileReleaseKotlin compileDebugAndroidTestKotlin assembleDebug assembleDebugAndroidTest assembleDevRelease -x test || ./gradlew --no-daemon --console=plain --write-locks --dependency-verification=off assembleDebug assembleDevRelease
       - name: Write checksums
         run: |
           ./gradlew --no-daemon --console=plain --write-verification-metadata sha256 testDebugUnitTest lintDebug lintRelease compileReleaseKotlin compileDebugAndroidTestKotlin assembleDebug assembleDebugAndroidTest assembleDevRelease || ./gradlew --no-daemon --console=plain --write-verification-metadata sha256 assembleDebug assembleDevRelease
