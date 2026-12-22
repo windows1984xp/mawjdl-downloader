@@ -65,8 +65,8 @@ extensions.configure<ApplicationExtension> {
         targetSdk {
             version = release(36)
         }
-        versionCode = 10300
-        versionName = "1.3.0"
+        versionCode = 10400
+        versionName = "1.4.0"
         buildConfigField("String", "FFMPEG_VERSION", "\"$ffmpegVersion\"")
 
         ndk {
@@ -283,6 +283,7 @@ dependencies {
 
     implementation("androidx.datastore:datastore-preferences:1.3.0")
     implementation("io.github.junkfood02.youtubedl-android:library:0.18.1")
+    implementation("io.github.junkfood02.youtubedl-android:aria2c:0.18.1")
     implementation("io.github.junkfood02.youtubedl-android:ffmpeg:0.18.1")
     implementation("org.bouncycastle:bcpg-jdk18on:1.87")
     implementation("org.bouncycastle:bcprov-jdk18on:1.87")

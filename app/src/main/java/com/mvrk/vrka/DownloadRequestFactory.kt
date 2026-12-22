@@ -253,6 +253,10 @@ internal object DownloadRequestFactory {
             }
             addOption("--legacy-server-connect")
             addOption("--concurrent-fragments", "4")
+            if (Aria2Support.shouldUse(job.id)) {
+                Aria2Support.options().forEach { (name, value) -> addOption(name, value) }
+                Aria2Support.markUsed(job.id)
+            }
             addOption("--print", "before_dl:__VRKA_TITLE__%(title)s")
             // The active stream type comes from yt-dlp's own selected format metadata, not
             // from the requested app mode or a filename heuristic.

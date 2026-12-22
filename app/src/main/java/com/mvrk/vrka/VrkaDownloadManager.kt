@@ -2572,6 +2572,28 @@ class VrkaDownloadManager internal constructor(
                 }
             }
 
+            // aria2c isolation: if the multi-connection downloader was used and the transfer
+            // failed, run once more with yt-dlp's own downloader before any other fallback.
+            if (
+                failure != null &&
+                !customCommandMode &&
+                !isStoppedOrStale(jobId, transferEpoch) &&
+                !isCancelled(jobId) &&
+                Aria2Support.wasUsedAndStillOn(jobId)
+            ) {
+                Log.w("VRKA", "Job $jobId failed with aria2c; retrying with the built-in downloader")
+                Aria2Support.turnOff(jobId)
+                cleanupStaging(job.id)
+                update(
+                    job.id,
+                    state = JobState.PREPARING,
+                    detail = "Retrying with the standard downloader",
+                    persist = true,
+                )
+                failure = runCatching { downloadOnce(job, transferEpoch) }.exceptionOrNull()
+                if (isStoppedOrStale(jobId, transferEpoch)) return
+            }
+
             // Subtitle failure isolation: a subtitle-only failure must not discard an
             // otherwise valid media transfer. This is a deterministic media-preservation
             // path, not a transient retry, and it never repeats transferred media bytes
@@ -3877,6 +3899,7 @@ class VrkaDownloadManager internal constructor(
             InstalledComponentVersionReader.refreshBundledYtDlpIfNewer(context)
             YoutubeDL.getInstance().init(context)
             FFmpeg.getInstance().init(context)
+            Aria2Support.init(context)
             DownloadRequestFactory.initNativeLibraryDir(context.applicationInfo.nativeLibraryDir)
             DownloadRequestFactory.initCacheDir(
                 CacheDirectoryPolicy.resolvePersistentYtDlpCacheDir(context).absolutePath,
