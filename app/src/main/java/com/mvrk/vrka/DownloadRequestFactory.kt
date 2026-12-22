@@ -468,6 +468,8 @@ internal object DownloadRequestFactory {
         if (prefer60Fps) {
             tiers.add("bestvideo$heightFilter[fps>=60]+bestaudio")
         }
+        // H.264 video + AAC sound first: it plays on every phone, and joining the two needs no re-encoding.
+        tiers.add("bestvideo$heightFilter[vcodec^=avc1]+bestaudio[ext=m4a]")
         tiers.add("bestvideo$heightFilter[ext=mp4]+bestaudio[ext=m4a]")
         tiers.add("bestvideo$heightFilter+bestaudio")
         if (heightFilter.isNotEmpty()) {
