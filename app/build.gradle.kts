@@ -318,3 +318,8 @@ tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
         "--add-opens=java.base/jdk.internal.access=ALL-UNNAMED",
     )
 }
+
+// NewPipe Extractor 0.27.x is built with a newer Kotlin than our compiler; allow reading it.
+tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask<*>>().configureEach {
+    compilerOptions.freeCompilerArgs.add("-Xskip-metadata-version-check")
+}
