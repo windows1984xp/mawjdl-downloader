@@ -1,0 +1,126 @@
+commit: 699f9f9c4f5999bfbadad66aa41406ba4c4f7f70
+branch: main
+workflow: release
+result: success
+----- compiler errors -----
+----- last 120 lines -----
+Calculating task graph as no cached configuration is available for tasks: assembleRelease
+WARNING: We recommend using a newer Android Gradle plugin to use compile SDK version 37.2
+
+This Android Gradle plugin (9.2.0) was tested up to compile SDK version 37.0.
+
+You are strongly encouraged to update your project to use a newer
+Android Gradle plugin that has been tested with compile SDK version 37.2.
+
+If you are already using the latest version of the Android Gradle plugin,
+you may need to wait until a newer version with support for compile SDK version 37.2 is available.
+
+For more information refer to the compatibility table:
+https://d.android.com/r/tools/api-level-support
+
+To suppress this warning, add/update
+    android.suppressUnsupportedCompileSdk=37.1,37.2
+to this project's gradle.properties.
+> Task :app:preBuild UP-TO-DATE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:verifyReleaseSigning
+> Task :app:generateReleaseBuildConfig
+> Task :app:generateReleaseResources
+> Task :app:mergeReleaseJniLibFolders
+> Task :app:packageReleaseResources
+> Task :app:processReleaseNavigationResources
+> Task :app:mergeReleaseArtProfile
+> Task :app:checkReleaseDuplicateClasses
+> Task :app:javaPreCompileRelease
+> Task :app:checkReleaseAarMetadata
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:compileReleaseNavigationResources
+> Task :app:parseReleaseLocalResources
+> Task :app:generateReleaseRFile
+> Task :app:expandReleaseL8ArtProfileWildcards
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease
+
+> Task :app:mergeReleaseNativeLibs
+16KB WebP repack (mergeReleaseNativeLibs): Repacked libffmpeg.zip.so: entries=184 bytes=35584414 sha256=9ac18341845e9d5d106bd715509604993bbd9c0620b8bda0479d664a0ee3f517
+
+> Task :app:mergeReleaseResources
+> Task :app:extractProguardFiles
+> Task :app:mergeReleaseStartupProfile
+
+> Task :app:stripReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so, libffmpeg.so, libffmpeg.zip.so, libffprobe.so, libpython.so, libpython.zip.so, libqjs.so. Run with --info option to learn more.
+
+> Task :app:extractReleaseNativeSymbolTables
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:mergeReleaseAssets
+> Task :app:compressReleaseAssets
+> Task :app:extractReleaseVersionControlInfo
+> Task :app:validateSigningRelease
+> Task :app:writeReleaseAppMetadata
+> Task :app:processReleaseMainManifest
+> Task :app:writeReleaseSigningConfigVersions
+> Task :app:processReleaseManifest
+> Task :app:processReleaseManifestForPackage
+> Task :app:collectReleaseDependencies
+> Task :app:sdkReleaseDependencyData
+
+> Task :app:processReleaseResources
+WARNING: We recommend using a newer Android Gradle plugin to use compile SDK version 37.2
+
+This Android Gradle plugin (9.2.0) was tested up to compile SDK version 37.0.
+
+You are strongly encouraged to update your project to use a newer
+Android Gradle plugin that has been tested with compile SDK version 37.2.
+
+If you are already using the latest version of the Android Gradle plugin,
+you may need to wait until a newer version with support for compile SDK version 37.2 is available.
+
+For more information refer to the compatibility table:
+https://d.android.com/r/tools/api-level-support
+
+To suppress this warning, add/update
+    android.suppressUnsupportedCompileSdk=37.1,37.2
+to this project's gradle.properties.
+
+> Task :app:kspReleaseKotlin
+> Task :app:compileReleaseKotlin
+w: file:///home/runner/work/mawjdl-downloader/mawjdl-downloader/app/src/main/java/com/mvrk/vrka/SettingsScreen.kt:352:17 'fun BasicTextField(value: String, onValueChange: (String) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., readOnly: Boolean = ..., textStyle: TextStyle = ..., keyboardOptions: KeyboardOptions = ..., keyboardActions: KeyboardActions = ..., singleLine: Boolean = ..., maxLines: Int = ..., minLines: Int = ..., visualTransformation: VisualTransformation = ..., onTextLayout: (TextLayoutResult) -> Unit = ..., interactionSource: MutableInteractionSource? = ..., cursorBrush: Brush = ..., decorationBox: ComposableFunction1<ComposableFunction0<Unit>, Unit> = ...): Unit' is deprecated. Use the BasicTextField(state: TextFieldState, ...) overload instead. To migrate: create a TextFieldState via rememberTextFieldState(initialText) in composition or TextFieldState(initialText) in a state holder; read text from state.text and update it programmatically via state.edit { ... } or state.setTextAndPlaceCursorAtEnd(text); observe text changes for side effects via snapshotFlow { state.text }.collect { ... }; and replace onValueChange input filtering with InputTransformation, visualTransformation with OutputTransformation (or BasicSecureTextField for passwords), singleLine/maxLines/minLines with TextFieldLineLimits, decorationBox with TextFieldDecorator, and keyboardActions with KeyboardActionHandler. See https://developer.android.com/develop/ui/compose/text/migrate-state-based for full migration guidance.
+w: file:///home/runner/work/mawjdl-downloader/mawjdl-downloader/app/src/main/java/com/mvrk/vrka/SimpleHomeScreen.kt:80:21 'val LocalClipboardManager: ProvidableCompositionLocal<ClipboardManager>' is deprecated. Use LocalClipboard instead which supports suspend functions.
+w: file:///home/runner/work/mawjdl-downloader/mawjdl-downloader/app/src/main/java/com/mvrk/vrka/Theme.kt:255:20 'var statusBarColor: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/mawjdl-downloader/mawjdl-downloader/app/src/main/java/com/mvrk/vrka/Theme.kt:256:20 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/mawjdl-downloader/mawjdl-downloader/app/src/main/java/com/mvrk/vrka/VrkaDownloadManager.kt:1612:26 Unnecessary safe call on a non-null receiver of type 'File'.
+w: file:///home/runner/work/mawjdl-downloader/mawjdl-downloader/app/src/main/java/com/mvrk/vrka/VrkaDownloadManager.kt:2536:83 Unnecessary safe call on a non-null receiver of type 'Throwable'.
+w: file:///home/runner/work/mawjdl-downloader/mawjdl-downloader/app/src/main/java/com/mvrk/vrka/engine/MediaHttpTransport.kt:172:38 Elvis operator (?:) always returns the left operand of non-nullable type 'ResponseBody'.
+w: file:///home/runner/work/mawjdl-downloader/mawjdl-downloader/app/src/main/java/com/mvrk/vrka/engine/MediaHttpTransport.kt:211:38 Elvis operator (?:) always returns the left operand of non-nullable type 'ResponseBody'.
+w: file:///home/runner/work/mawjdl-downloader/mawjdl-downloader/app/src/main/java/com/mvrk/vrka/engine/MediaHttpTransport.kt:253:46 Unnecessary safe call on a non-null receiver of type 'ResponseBody'.
+w: file:///home/runner/work/mawjdl-downloader/mawjdl-downloader/app/src/main/java/com/mvrk/vrka/settings/SettingsSharedComponents.kt:402:13 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps: Int = ..., onValueChangeFinished: (() -> Unit)? = ..., colors: SliderColors = ..., interactionSource: MutableInteractionSource = ...): Unit' is deprecated. Use the Slider overload that accepts SliderState, onValueChange, and onValueChangeFinished instead.
+w: file:///home/runner/work/mawjdl-downloader/mawjdl-downloader/app/src/main/java/com/mvrk/vrka/settings/SettingsSharedComponents.kt:827:22 'fun rememberModalBottomSheetState(skipPartiallyExpanded: Boolean = ..., confirmValueChange: (SheetValue) -> Boolean = ...): SheetState' is deprecated. Use rememberBottomSheetState with Hidden initial value.
+w: file:///home/runner/work/mawjdl-downloader/mawjdl-downloader/app/src/main/java/com/mvrk/vrka/update/security/OpenPgpDetachedVerifier.kt:48:32 'static field RSA_SIGN: Int' is deprecated. Deprecated in Java.
+
+> Task :app:processReleaseJavaRes
+> Task :app:mergeReleaseJavaResource
+> Task :app:compileReleaseJavaWithJavac
+> Task :app:mergeReleaseGeneratedProguardFiles
+> Task :app:generateReleaseLintVitalReportModel
+> Task :app:expandReleaseArtProfileWildcards
+> Task :app:produceReleaseComposeMapping
+> Task :app:reportReleaseComposeMappingErrors
+> Task :app:lintVitalAnalyzeRelease
+> Task :app:minifyReleaseWithR8
+> Task :app:lintVitalReportRelease
+> Task :app:lintVitalRelease
+> Task :app:convertShrunkResourcesToBinaryRelease
+> Task :app:mergeReleaseComposeMapping
+> Task :app:optimizeReleaseResources
+> Task :app:l8DexDesugarLibRelease
+> Task :app:compileReleaseArtProfile
+> Task :app:packageRelease
+> Task :app:assembleRelease
+> Task :app:createReleaseApkListingFileRedirect
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798066675932.json
+
+BUILD SUCCESSFUL in 3m 30s
+56 actionable tasks: 56 executed
+Configuration cache entry stored.
