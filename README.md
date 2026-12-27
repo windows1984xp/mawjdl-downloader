@@ -32,9 +32,3 @@ GitHub Actions builds the app. Or on a computer with JDK 21 and the Android SDK:
 Based on [VRKA Android](https://github.com/MaverickRox/VRKA-Android) by MaverickRox, under the same **GPL-3.0** licence ([LICENSE](LICENSE)). Built with [yt-dlp](https://github.com/yt-dlp/yt-dlp), [NewPipe Extractor](https://github.com/TeamNewPipe/NewPipeExtractor) and [FFmpeg](https://ffmpeg.org) — see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The original readme is in [docs/README_VRKA_ORIGINAL.md](docs/README_VRKA_ORIGINAL.md).
 
 Use it only for videos you have the right to save.
-
-<div dir="rtl" align="right">
-
-**موج** تطبيق أندرويد خفيف لتنزيل الفيديوهات العامة من يوتيوب وفيسبوك. شارك الرابط، اختر الصوت أو الفيديو، وسيظهر الحجم لكل خيار.
-
-</div>
