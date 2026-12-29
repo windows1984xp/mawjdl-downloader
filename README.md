@@ -21,7 +21,7 @@ Only **public** videos work. No ads, no tracking, no account.
 
 ## Install
 
-Download the latest `MawjDl-v….apk` from [**Releases**](../../releases/latest) and open it. Phone must be **Android 8.0+** (64-bit).
+Download the latest `MawjDl-v…-arm64.apk` (or `-arm32.apk`) from [**Releases**](../../releases/latest) and open it. Phone must be **Android 8.0+**. Pick `arm64` for most phones, or `arm32` for older 32-bit phones.
 
 ## Build it yourself
 
