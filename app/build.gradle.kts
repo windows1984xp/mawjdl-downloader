@@ -68,10 +68,6 @@ extensions.configure<ApplicationExtension> {
         versionCode = 10302
         versionName = "1.3.2"
         buildConfigField("String", "FFMPEG_VERSION", "\"$ffmpegVersion\"")
-
-        ndk {
-            abiFilters += listOf("arm64-v8a", "armeabi-v7a")
-        }
     }
 
     // One APK per CPU type (64-bit and 32-bit) instead of one huge file.
