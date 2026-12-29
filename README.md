@@ -38,6 +38,6 @@ GitHub Actions builds the app. Or on a computer with JDK 21 and the Android SDK:
 
 ## Credits
 
-Based on [VRKA Android](https://github.com/MaverickRox/VRKA-Android) by MaverickRox, under the same **GPL-3.0** licence ([LICENSE](LICENSE)). Built with [yt-dlp](https://github.com/yt-dlp/yt-dlp), [NewPipe Extractor](https://github.com/TeamNewPipe/NewPipeExtractor) and [FFmpeg](https://ffmpeg.org) — see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The original readme is in [docs/README_VRKA_ORIGINAL.md](docs/README_VRKA_ORIGINAL.md).
+MawjDl is made by [windows1984xp](https://github.com/windows1984xp). It is based on [VRKA Android](https://github.com/MaverickRox/VRKA-Android) by MaverickRox, under the same **GPL-3.0** licence ([LICENSE](LICENSE)). Built with [yt-dlp](https://github.com/yt-dlp/yt-dlp), [NewPipe Extractor](https://github.com/TeamNewPipe/NewPipeExtractor) and [FFmpeg](https://ffmpeg.org) — see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The original readme is in [docs/README_VRKA_ORIGINAL.md](docs/README_VRKA_ORIGINAL.md).
 
 Use it only for videos you have the right to save.
