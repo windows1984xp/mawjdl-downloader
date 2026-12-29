@@ -19,6 +19,15 @@
 
 Only **public** videos work. No ads, no tracking, no account.
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/download.jpg" width="23%" />
+  <img src="docs/screenshots/quality.jpg" width="23%" />
+  <img src="docs/screenshots/queue.jpg" width="23%" />
+  <img src="docs/screenshots/history.jpg" width="23%" />
+</p>
+
 ## Install
 
 Download the latest `MawjDl-v…-arm64.apk` (or `-arm32.apk`) from [**Releases**](../../releases/latest) and open it. Phone must be **Android 8.0+**. Pick `arm64` for most phones, or `arm32` for older 32-bit phones.
